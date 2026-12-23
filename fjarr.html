@@ -208,6 +208,12 @@ ol li{margin-bottom:6px}
           <li>På gården: tomten vid dörren (tryck tre gånger), granen vid grinden (skaka den), en snöboll på taket, en snöboll på snögubbens hatt.</li>
           <li>I skogen: ät tre korvar, skjut fem raketer, gör tre mål på Kira.</li>
         </ul>
+        <p><b>Arsenal</b></p>
+        <ul>
+          <li>Quizen är på svarta tavlan ovanför tv:n. Klarar han fem av sju väntar en salut när han går ut på gården.</li>
+          <li>Bilden på er två hänger över spisen. Han kan trycka på den och se den stor.</li>
+          <li>Pappa på puben kommer upp i tv-sändningen då och då, och efter varje mål.</li>
+        </ul>
         <p class="small">Har hans telefon ont om minne hoppar spelet över skogen. Då ligger femte kuvertet i fönstret med ljusstaken och det finns åtta guldbollar.</p>
       </div>
     </details>
@@ -270,6 +276,7 @@ ol li{margin-bottom:6px}
   function take(msg, t, live) {
     if (msg.indexOf('s:') !== 0) return; var p = msg.slice(2).split(':'), st = p[0], k = p.indexOf('k') > 0; if (mode === 'pappa' && !k) return;
     if (t > mem('sedd')) mem('sedd', t); if (st === 'hittad') mem('hittad', t); if (!live) return;
+    if (st === 'quiz') { dad.at = Date.now(); feedback('Han fick ' + (parseInt(p[1], 10) || 0) + ' av 7 rätt på Arsenal-quizen!', true); render(); return; }
     if (st === 'cam' || st === 'tapo' || st === 'hittad') { dad.at = Date.now(); feedback(st === 'cam' ? 'Han har tryckt på Leta med kameran.' : st === 'tapo' ? 'Han öppnar Tapo-appen nu.' : 'PAPPA HITTADE SKORNA!', true); render(); return; }
     dad.state = st; dad.at = Date.now(); dad.open = p.indexOf('u') > 0; dad.gift = p.indexOf('g') > 0; if (p[1] && p[1][0] === 'c') dad.clues = Math.max(0, Math.min(5, parseInt(p[1].slice(1), 10) || 0));
     if (st === 'show') { dad.showT = parseFloat(p[1]); dad.showAt = Date.now(); if (isNaN(dad.showT)) dad.showT = -TM.count; feedback('Han har öppnat kistan! Använd knapparna nedanför för extra effekter.', true); }
