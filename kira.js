@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var J = window.__JUL || {}, BASE = '/godjul-pappa/', TOPIC = 'julklapp-fk26-7q3mzw9h' + (J.test ? '-prov' : ''), END = new Date(2026, 11, 26).getTime(), NTFY = 'https://ntfy.sh/' + TOPIC;
-  var FRAN = J.test ? 0 : 1798066800;   // bara knapptryck från och med julafton klockan 00.00 räknas, så att inget händer i förväg
+  var FRAN = J.test ? 0 : 1798064100;   // bara knapptryck från och med 23 december klockan 23.15 räknas, så att gamla prov inte spelar in
   var AW = 'julklapp4.awake', TA = 'julklapp4.tA', TU = 'julklapp4.tU', RK = 'julklapp4.reset', PAUS = 'julklapp4.paus';
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
