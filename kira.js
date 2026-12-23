@@ -2,7 +2,8 @@
    Från och med den 26 december laddas den inte alls, och Kira-appen är precis som vanligt. */
 (function () {
   'use strict';
-  var J = window.__JUL || {}, BASE = '/godjul-pappa/', TOPIC = 'julklapp-fk26-7q3mzw9h', END = new Date(2026, 11, 26).getTime(), NTFY = 'https://ntfy.sh/' + TOPIC;
+  var J = window.__JUL || {}, BASE = '/godjul-pappa/', TOPIC = 'julklapp-fk26-7q3mzw9h' + (J.test ? '-prov' : ''), END = new Date(2026, 11, 26).getTime(), NTFY = 'https://ntfy.sh/' + TOPIC;
+  var FRAN = J.test ? 0 : 1798066800;   // bara knapptryck från och med julafton klockan 00.00 räknas, så att inget händer i förväg
   var AW = 'julklapp4.awake', TA = 'julklapp4.tA', TU = 'julklapp4.tU', RK = 'julklapp4.reset', PAUS = 'julklapp4.paus';
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -20,7 +21,7 @@
       (knappar || []).forEach(function (k) { var b = document.createElement('button'); b.textContent = k[0]; b.setAttribute('style', 'font:700 16px/1 inherit;font-family:inherit;padding:15px 24px;border:0;border-radius:999px;background:' + (k[2] ? '#f2c46d;color:#241703' : 'rgba(255,255,255,.12);color:#f4ead6')); b.onclick = k[1]; box.appendChild(b); });
     }
     function visa(h) {
-      h = h.replace(/<head>/i, '<head><base href="' + BASE + '"><script>window.__KIRA=1;<\/script>');
+      h = h.replace(/<head>/i, '<head><base href="' + BASE + '"><script>window.__KIRA=' + (J.test ? '"prov"' : 1) + ';<\/script>');
       var t0 = Date.now(), klar = false;
       function skriv() { if (klar) return; if (document.readyState === 'loading' && Date.now() - t0 < 4000) return setTimeout(skriv, 40); klar = true; document.open(); document.write(h); document.close(); }
       skriv();
@@ -37,10 +38,10 @@
   function lyssna() {
     var es = null, forsok = 0, sen = Math.floor(Date.now() / 1000) - 3, sagt = 0, vaken = get(AW) === '1';
     if (vaken) { knapp(); return; }
-    function sag() { if (Date.now() - sagt < 20000 || J.test) return; sagt = Date.now(); try { fetch(NTFY + '-svar', { method: 'POST', body: 's:sleep:c0:k', keepalive: true }).catch(function () {}); } catch (e) {} }
+    function sag() { if (Date.now() - sagt < 20000) return; sagt = Date.now(); try { fetch(NTFY + '-svar', { method: 'POST', body: 's:sleep:c0:k', keepalive: true }).catch(function () {}); } catch (e) {} }
     function tolka(txt, tid) { var q = String(txt || '').trim().match(/^([a-z]+)(?:@(\d{9,11}))?$/); return q ? { c: q[1] === 'start' ? 'unlock' : q[1], te: q[2] ? Number(q[2]) : tid || 0 } : null; }
     function gor(list) {
-      var A = null; list.forEach(function (m) { if (!m || m.te <= Number(get(RK) || 0)) return; if (m.c === 'wake' || m.c === 'unlock' || m.c === 'sleep' || m.c === 'reset') { if (!A || m.te >= A.te) A = m; } });
+      var A = null; list.forEach(function (m) { if (!m || m.te < FRAN || m.te <= Number(get(RK) || 0)) return; if (m.c === 'wake' || m.c === 'unlock' || m.c === 'sleep' || m.c === 'reset') { if (!A || m.te >= A.te) A = m; } });
       if (!A || (A.c !== 'wake' && A.c !== 'unlock')) return; if (A.te <= Number(get(A.c === 'unlock' ? TU : TA) || 0)) return;
       if (A.c === 'wake') set(TA, String(A.te)); set(AW, '1'); paus(''); vakna();
     }
