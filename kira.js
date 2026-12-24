@@ -1,4 +1,4 @@
-/* Julen 2026. Kira-appen laddar den här hos alla som har den. Fram till att Filip väcker julspelet gör den ingenting som syns.
+/* Julen 2026. Kira-appen laddar den här hos alla som har den. Från julafton eftermiddag öppnas julspelet av sig självt hos alla, tills Filip söver det på Julknappen.
    Från och med den 26 december laddas den inte alls, och Kira-appen är precis som vanligt. */
 (function () {
   'use strict';
@@ -38,6 +38,10 @@
   function lyssna() {
     var es = null, forsok = 0, sen = Math.floor(Date.now() / 1000) - 3, sagt = 0, vaken = get(AW) === '1';
     if (vaken) { knapp(); return; }
+    if (!get(TA)) {   // ingen har sövt spelet här: öppna det direkt
+      var redan = null; try { redan = sessionStorage.getItem('julklapp4.auto'); sessionStorage.setItem('julklapp4.auto', '1'); } catch (e) {} set(AW, '1');
+      if (!redan && get(AW) === '1') { if (document.body) setTimeout(vakna, 300); else document.addEventListener('DOMContentLoaded', function () { setTimeout(vakna, 300); }); return; }
+    }
     function sag() { if (Date.now() - sagt < 20000) return; sagt = Date.now(); try { fetch(NTFY + '-svar', { method: 'POST', body: 's:sleep:c0:k', keepalive: true }).catch(function () {}); } catch (e) {} }
     function tolka(txt, tid) { var q = String(txt || '').trim().match(/^([a-z]+)(?:@(\d{9,11}))?$/); return q ? { c: q[1] === 'start' ? 'unlock' : q[1], te: q[2] ? Number(q[2]) : tid || 0 } : null; }
     function gor(list) {
