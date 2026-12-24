@@ -117,14 +117,9 @@ ol li{margin-bottom:6px}
     <div class="chap"><div class="bar"><i id="barI"></i></div><b id="chapT"></b></div>
   </div>
 
-  <div class="steg" id="tel" style="display:none">
-    <div class="sn">?</div>
-    <div class="st2"><b>Är det pappas telefon?</b><p id="telP"></p>
-      <div class="btns" id="telB"></div></div>
-  </div>
   <div class="steg">
     <div class="sn">1</div>
-    <div class="st2"><b>Väck spelet</b><p>Då byts hans Kira-app mot julspelet. Innan dess ser han Kira som vanligt.</p>
+    <div class="st2"><b>Väck spelet</b><p>Då byts Kira-appen mot julspelet hos alla som öppnar den, även hos dig och mamma. Innan dess är Kira som vanligt.</p>
       <div class="btns"><button class="ghost gul" id="wakeB" type="button">Väck spelet</button><button class="ghost warn" id="sleepB" type="button" hidden>Söv spelet igen</button></div></div>
   </div>
   <div class="steg">
@@ -289,7 +284,7 @@ ol li{margin-bottom:6px}
   function TOPIC() { return TOPIC0 + (mode === 'prov' ? '-prov' : ''); }
   function K(n) { return 'jk.' + mode + '.' + n; }
   function mem(n, v) { if (v === undefined) return Number(get(K(n)) || 0); set(K(n), v || null); }
-  var tels = {}, telS = '';   // telefoner med Kira-appen öppen som inte är inloggade som pappa
+  var tels = {};   // telefoner som ännu har kvar den förra varianten av dörren i Kira-appen: de väcks en och en
   var es = null, since = sek() - 5, seen = {}, tries = 0, connected = false, timer = 0, lastPing = 0, autoPings = 0, again = {};
   var dad = nu(); function nu() { return { state: null, clues: 0, gift: false, open: false, showT: null, showAt: 0, at: 0 }; }
 
@@ -309,7 +304,7 @@ ol li{margin-bottom:6px}
   /* har hans app hört av sig de senaste tolv timmarna? */
   function history() { fetch('https://ntfy.sh/' + TOPIC() + '-svar/json?poll=1&since=12h').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { String(t || '').split('\n').forEach(function (l) { var m; try { m = JSON.parse(l); } catch (e) { return; } if (m && (!m.event || m.event === 'message')) take(String(m.message || ''), m.time || 0, false); }); render(); }).catch(function () {}); }
   function take(msg, t, live) {
-    if (msg.indexOf('s:') !== 0) return; var p = msg.slice(2).split(':'), st = p[0], k = p.indexOf('k') > 0; if (st === 'tel') { if (live && mode === 'pappa' && /^[a-z0-9]{4}$/.test(p[2] || '')) { tels[p[2]] = { v: p[1], at: Date.now(), t0: tels[p[2]] ? tels[p[2]].t0 : t }; render(); } return; } if (live) dad.k = k;
+    if (msg.indexOf('s:') !== 0) return; var p = msg.slice(2).split(':'), st = p[0], k = p.indexOf('k') > 0; if (st === 'tel') { if (live && mode === 'pappa' && /^[a-z0-9]{4}$/.test(p[2] || '')) { tels[p[2]] = { v: p[1], at: Date.now(), t0: tels[p[2]] ? tels[p[2]].t0 : t }; if (mem('vaken')) om('hit:' + p[2], mem('vaken')); render(); } return; } if (live) dad.k = k;
     if (t > mem('sedd')) mem('sedd', t); if (st === 'hittad') mem('hittad', t); if (!live) return;
     if (st === 'quiz') { dad.at = Date.now(); feedback('Han fick ' + (parseInt(p[1], 10) || 0) + ' av 7 rätt på Arsenal-quizen!', true); render(); return; }
     if (st === 'vak') { dad.at = Date.now(); feedback('Han höll ut ' + String(p[1] || '0').replace('.', ',') + ' sekunder i isvaken!', true); render(); return; }
@@ -334,8 +329,8 @@ ol li{margin-bottom:6px}
     else if (mem('hittad') && !showing) { cls = 'st-go'; t = 'Pappa har hittat skorna!'; s = 'Han tryckte på Jag hittade dem ' + kl(mem('hittad')) + '.'; }
     else if (!fresh && !showing) {
       if (mode === 'prov') { t = 'Provspelet är inte öppet'; s = 'Tryck på Öppna provspelet längre ner.'; }
-      else if (sedd) { cls = 'st-wait'; t = 'Pappas Kira-app är redo'; s = 'Den hörde av sig ' + kl(sedd) + '.' + (vaken ? ' Nästa gång han öppnar den hamnar han i stugan.' : ' Han ser Kira som vanligt tills du väcker spelet.'); }
-      else if (telefoner().length) { cls = 'st-wait'; t = 'Någon har Kira-appen öppen nu'; s = 'Är det pappa? Tryck på knappen här under, så startar spelet hos honom.'; }
+      else if (sedd) { cls = 'st-wait'; t = 'Pappas Kira-app är redo'; s = 'Den hörde av sig ' + kl(sedd) + '.' + (vaken ? ' Nästa gång den öppnas kommer stugan.' : ' Han ser Kira som vanligt tills du väcker spelet.'); }
+      else if (telefoner().length) { cls = 'st-wait'; t = 'Någon har Kira-appen öppen nu'; s = vaken ? 'Spelet vaknar nu…' : 'Tryck Väck spelet, så startar det där.'; }
       else { t = 'Pappas Kira-app har inte hört av sig än'; s = 'Be honom öppna Kira-appen en gång. Han märker inget, men du ser här att det funkar.'; }
     }
     else if (dad.state === 'sleep') { cls = 'st-wait'; t = who + (dad.k ? ' har Kira-appen öppen' : ' har öppnat länken'); s = vaken ? 'Spelet vaknar nu…' : dad.k ? 'Han ser Kira som vanligt. Tryck Väck spelet när du vill.' : 'Tryck Väck spelet, så börjar det hos honom.'; }
@@ -347,7 +342,6 @@ ol li{margin-bottom:6px}
     else if (dad.state === 'show') { cls = 'st-show'; t = 'Showen pågår'; }
     else if (dad.state === 'done') { cls = 'st-wait'; t = 'Paketet är öppnat'; s = 'Nu ska han leta efter skorna med kameran.'; }
     else t = who + ' är inne i appen';
-    ritaTel((fresh && dad.state !== 'sleep') || showing);
     box.className = 'status ' + cls; $('stTxt').textContent = t; $('stSub').textContent = s;
     var pips = document.querySelectorAll('.pip'); for (var i = 0; i < pips.length; i++) pips[i].classList.toggle('on', i < dad.clues); $('pips').style.display = (dad.state === 'ready' || dad.state === 'locked') && fresh ? 'flex' : 'none';
     if (cls === 'st-show') { var st = showTime(), name = CH[0][1]; for (var q = 0; q < CH.length; q++) if (st >= CH[q][0]) name = CH[q][1]; $('chapT').textContent = name; $('barI').style.width = Math.max(0, Math.min(100, (st + TM.count) / (TM.done + TM.count) * 100)).toFixed(1) + '%'; }
@@ -356,19 +350,13 @@ ol li{margin-bottom:6px}
     $('gast').href = './?tomte' + (mode === 'prov' ? '&prov' : ''); $('m-pappa').classList.toggle('on', mode === 'pappa'); $('m-prov').classList.toggle('on', mode === 'prov'); document.body.classList.toggle('prov', mode === 'prov'); $('conn').textContent = connected ? 'Ansluten' : 'Inte ansluten';
   }
   function telefoner() { return Object.keys(tels).filter(function (i) { return Date.now() - tels[i].at < 100000; }).sort(function (a, b) { return tels[b].t0 - tels[a].t0; }); }
-  function ritaTel(inne) {
-    var L = mode === 'pappa' && !inne ? telefoner() : [], sig = L.join(); $('tel').style.display = L.length ? '' : 'none'; if (sig === telS) return; telS = sig; var B = $('telB'); B.textContent = '';
-    L.forEach(function (id) { var b = document.createElement('button'), n = { f: 'Filip', m: 'Mamma' }[tels[id].v]; b.type = 'button'; b.className = 'ghost gul'; b.style.marginTop = '8px'; b.textContent = L.length > 1 ? 'Öppnad ' + kl(tels[id].t0).replace('i dag ', 'kl ') + (n ? ', inloggad som ' + n : '') : 'Ja, starta spelet hos pappa'; b.addEventListener('click', function () { valj(id); }); B.appendChild(b); });
-    $('telP').textContent = L.length > 1 ? 'Flera telefoner har Kira-appen öppen. Tryck på den som är pappas.' : L.length ? 'Telefonen är inloggad ' + ({ f: 'som Filip', m: 'som Mamma' }[tels[L[0]].v] || 'utan namn') + ' i Kira-appen, därför känns den inte igen av sig själv.' : '';
-  }
-  function valj(id) { var te = sek(); send('hit:' + id + '@' + te).then(function () { tels = {}; tryck('wake', 'vaken', 'Skickat! Nu börjar det snöa hos pappa, och sedan öppnas stugan.'); }).catch(function () { feedback('Kunde inte skicka. Kolla nätet och tryck igen.', true); }); }
   function byt(m) { if (mode === m) return; mode = m; set('jk.lage', m); dad = nu(); again = {}; seen = {}; since = sek() - 5; autoPings = 0; connected = false; feedback(m === 'prov' ? 'Provläge. Inget du trycker här syns hos pappa.' : 'Nu styr du pappas app.', false); render(); connect(); history(); }
   $('m-pappa').addEventListener('click', function () { byt('pappa'); }); $('m-prov').addEventListener('click', function () { byt('prov'); });
   setInterval(render, 1000);
   setInterval(function () { if (document.hidden || autoPings > 60) return; if (!dad.state || Date.now() - dad.at > 55000) { autoPings++; ping(false); } }, 30000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { autoPings = 0; connect(); history(); } });
 
-  function tryck(cmd, namn, efter) { if (navigator.vibrate) navigator.vibrate(40); var te = sek(); feedback('Skickar…', true); return state(cmd, te).then(function () { mem(namn, cmd === 'sleep' || cmd === 'lock' ? 0 : te); feedback(efter, true); render(); setTimeout(function () { ping(true); }, 2500); }).catch(function () { feedback('Kunde inte skicka. Kolla nätet och tryck igen.', true); }); }
+  function tryck(cmd, namn, efter) { if (navigator.vibrate) navigator.vibrate(40); var te = sek(); feedback('Skickar…', true); return state(cmd, te).then(function () { mem(namn, cmd === 'sleep' || cmd === 'lock' ? 0 : te); if (cmd === 'wake') telefoner().forEach(function (i) { om('hit:' + i, te); }); feedback(efter, true); render(); setTimeout(function () { ping(true); }, 2500); }).catch(function () { feedback('Kunde inte skicka. Kolla nätet och tryck igen.', true); }); }
   $('wakeB').addEventListener('click', function () { if (mem('vaken')) { om('wake', mem('vaken')); feedback('Spelet är redan väckt. Han hamnar i stugan när han öppnar Kira-appen.', true); return; } tryck('wake', 'vaken', mode === 'prov' ? 'Väckt. Öppna provspelet, så hamnar du i stugan.' : 'Väckt! Nästa gång han öppnar Kira-appen hamnar han i stugan.'); });
   $('sleepB').addEventListener('click', function () { tvaGanger($('sleepB'), 'Tryck igen för att söva', 'Söv spelet igen', function () { tryck('sleep', 'vaken', 'Spelet sover. Han ser Kira som vanligt igen.'); }); });
   $('big').addEventListener('click', function () { if (mem('olast')) { om('unlock', mem('olast')); feedback('Kistan är redan olåst. Han måste gå dit och öppna den själv.', true); return; } tryck('unlock', 'olast', 'Olåst! Inget händer av sig själv. Han går till kistan vid granen och öppnar den.').then(function () { if (!mem('vaken')) mem('vaken', mem('olast')); render(); }); });
