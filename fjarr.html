@@ -303,7 +303,7 @@ ol li{margin-bottom:6px}
   /* har hans app hört av sig de senaste tolv timmarna? */
   function history() { fetch('https://ntfy.sh/' + TOPIC() + '-svar/json?poll=1&since=12h').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { String(t || '').split('\n').forEach(function (l) { var m; try { m = JSON.parse(l); } catch (e) { return; } if (m && (!m.event || m.event === 'message')) take(String(m.message || ''), m.time || 0, false); }); render(); }).catch(function () {}); }
   function take(msg, t, live) {
-    if (msg.indexOf('s:') !== 0) return; var p = msg.slice(2).split(':'), st = p[0], k = p.indexOf('k') > 0; if (mode === 'pappa' && !k) return;
+    if (msg.indexOf('s:') !== 0) return; var p = msg.slice(2).split(':'), st = p[0], k = p.indexOf('k') > 0; if (live) dad.k = k;
     if (t > mem('sedd')) mem('sedd', t); if (st === 'hittad') mem('hittad', t); if (!live) return;
     if (st === 'quiz') { dad.at = Date.now(); feedback('Han fick ' + (parseInt(p[1], 10) || 0) + ' av 7 rätt på Arsenal-quizen!', true); render(); return; }
     if (st === 'vak') { dad.at = Date.now(); feedback('Han höll ut ' + String(p[1] || '0').replace('.', ',') + ' sekunder i isvaken!', true); render(); return; }
@@ -331,7 +331,7 @@ ol li{margin-bottom:6px}
       else if (sedd) { cls = 'st-wait'; t = 'Pappas Kira-app är redo'; s = 'Den hörde av sig ' + kl(sedd) + '.' + (vaken ? ' Nästa gång han öppnar den hamnar han i stugan.' : ' Han ser Kira som vanligt tills du väcker spelet.'); }
       else { t = 'Pappas Kira-app har inte hört av sig än'; s = 'Be honom öppna Kira-appen en gång. Han märker inget, men du ser här att det funkar.'; }
     }
-    else if (dad.state === 'sleep') { cls = 'st-wait'; t = who + ' har Kira-appen öppen'; s = vaken ? 'Spelet vaknar nu…' : 'Han ser Kira som vanligt.'; }
+    else if (dad.state === 'sleep') { cls = 'st-wait'; t = who + (dad.k ? ' har Kira-appen öppen' : ' har öppnat länken'); s = vaken ? 'Spelet vaknar nu…' : dad.k ? 'Han ser Kira som vanligt. Tryck Väck spelet när du vill.' : 'Tryck Väck spelet, så börjar det hos honom.'; }
     else if (dad.state === 'locked') { cls = 'st-wait'; t = who + ' ser startsidan'; s = 'Han har inte gått in i skogen än.'; }
     else if (dad.state === 'ready' && dad.open) { cls = 'st-go'; t = 'Kistan är olåst'; s = 'Nu ska ' + (mode === 'prov' ? 'du' : 'han') + ' gå fram till kistan vid granen och öppna den.'; }
     else if (dad.state === 'ready' && dad.gift) { cls = 'st-go'; t = who + ' står vid kistan!'; s = 'Lås upp nu.'; }
