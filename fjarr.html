@@ -135,6 +135,12 @@ ol li{margin-bottom:6px}
   </div>
   <p class="fb" id="fb">Du kan trycka även om han inte har hittat alla kuvert.</p>
 
+  <div class="steg">
+    <div class="sn">3</div>
+    <div class="st2"><b>Gå in till honom</b><p>Du blir trädgårdstomten med lyktan. Ni ser varandra, kan prata i bubblor och kasta snöboll på varandra.</p></div>
+  </div>
+  <div class="btns" style="margin:2px 0 8px"><a class="ghost gul" id="gast" href="./?tomte" target="_blank" rel="noopener" style="flex:1 1 100%;text-align:center">Gå in i spelet som tomten</a></div>
+
   <section>
     <h2>Medan han spelar</h2>
     <div class="grid">
@@ -142,6 +148,8 @@ ol li{margin-bottom:6px}
       <button class="fx" data-c="hearts" type="button"><svg viewBox="0 0 26 26" fill="#ff7a9a"><path d="M13 22C6 16 3 13 3 9c0-3 2.4-5 5-5 2 0 3.8 1.2 5 3 1.2-1.8 3-3 5-3 2.6 0 5 2 5 5 0 4-3 7-10 13z"/></svg>Hjärtan</button>
       <button class="fx" data-c="snow" type="button"><svg viewBox="0 0 26 26" fill="none" stroke="#bfe0ff" stroke-width="2" stroke-linecap="round"><path d="M13 3v20M4.3 8l17.4 10M4.3 18L21.7 8M10 5l3 3 3-3M10 21l3-3 3 3"/></svg>Snöfall</button>
       <button class="fx" data-c="aurora" type="button"><svg viewBox="0 0 26 26" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M3 18c4-9 8-11 10-6s6 4 10-6" stroke="#3dffb0"/><path d="M3 22c4-6 8-8 10-4s6 2 10-4" stroke="#b06cff"/></svg>Stjärnregn</button>
+      <button class="fx" data-c="santa" type="button"><svg viewBox="0 0 26 26" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15C7 7 13 4 20 7c-1 1.5-1 3 0 8" fill="#c8202c" stroke="#c8202c"/><path d="M4.5 17.5h17" stroke="#fff" stroke-width="4"/><circle cx="21" cy="7" r="2.2" fill="#fff"/></svg>Tomten</button>
+      <button class="fx" data-c="norr" type="button"><svg viewBox="0 0 26 26" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 6v9M9 4v12M13 6v11M17 4v12M21 6v9" stroke="#46f0a4"/><path d="M4 21h18" stroke="#8f6bff"/></svg>Norrsken</button>
     </div>
   </section>
 
@@ -214,6 +222,18 @@ ol li{margin-bottom:6px}
           <li>Bilden på er två hänger över spisen. Han kan trycka på den och se den stor.</li>
           <li>Pappa på puben kommer upp i tv-sändningen då och då, och efter varje mål.</li>
         </ul>
+        <p><b>Pappas lista</b></p>
+        <p>Pappa har en knapp nere till vänster med allt som finns att göra. Den bockas av av sig själv, och du ser här hur långt han har kommit. Gör han allt blir det stort fyrverkeri.</p>
+        <ul>
+          <li>Bastun står vid sjön. Tryck på skopan för att kasta vatten på stenarna. Tre gånger, sedan ut i vaken. Ju varmare han är, desto längre klarar han.</li>
+          <li>Pallen på isen är för pimpel. Ryck när det står NAPP. Först kommer en abborre, sedan en stövel, sedan en jätteabborre, en badanka och en gädda.</li>
+          <li>På isen åker han skridskor av sig själv när han går dit.</li>
+          <li>Piltavlan hänger på bastuns vägg och radion står på stubben vid elden.</li>
+          <li>Burkarna står på plankan mellan elden och utedasset. Sex stycken, med snöboll.</li>
+          <li>Snölyktan byggs till höger om stigen på gården. Snöängel gör han genom att titta rakt ner i snön, norrsken genom att titta rakt upp.</li>
+          <li>Tomten flyger förbi månen av sig själv någon gång då och då. Du kan också skicka honom härifrån.</li>
+          <li>Klappa Kira två gånger, så kan han be henne sjunga.</li>
+        </ul>
         <p class="small">Har hans telefon ont om minne hoppar spelet över skogen. Då ligger femte kuvertet i fönstret med ljusstaken och det finns åtta guldbollar.</p>
       </div>
     </details>
@@ -277,6 +297,10 @@ ol li{margin-bottom:6px}
     if (msg.indexOf('s:') !== 0) return; var p = msg.slice(2).split(':'), st = p[0], k = p.indexOf('k') > 0; if (mode === 'pappa' && !k) return;
     if (t > mem('sedd')) mem('sedd', t); if (st === 'hittad') mem('hittad', t); if (!live) return;
     if (st === 'quiz') { dad.at = Date.now(); feedback('Han fick ' + (parseInt(p[1], 10) || 0) + ' av 7 rätt på Arsenal-quizen!', true); render(); return; }
+    if (st === 'vak') { dad.at = Date.now(); feedback('Han höll ut ' + String(p[1] || '0').replace('.', ',') + ' sekunder i isvaken!', true); render(); return; }
+    if (st === 'fisk') { dad.at = Date.now(); feedback({ abborre: 'Han fick en abborre!', abborre2: 'Han fick en jätteabborre!', gadda: 'Han fick en gädda!', stovel: 'Han fick upp en stövel. Fel sort!', anka: 'Han fiskade upp en badanka!' }[p[1]] || 'Han fick napp!', true); render(); return; }
+    if (st === 'gjort') { dad.at = Date.now(); dad.done = (parseInt(p[1], 10) || 0) + ' av ' + (parseInt(p[2], 10) || 0); feedback(p[1] === p[2] ? 'Han har gjort allt som finns!' : 'Han har gjort ' + dad.done + ' saker på listan.'); render(); return; }
+    if (st === 'hej') { dad.at = Date.now(); feedback('Från pappa: ' + (['', 'Tack!', 'Haha!', 'Älskar dig', 'Hjälp mig!', 'Ring mig'][parseInt(p[1], 10)] || 'Hej!'), true); try { navigator.vibrate && navigator.vibrate([60, 60, 120]); } catch (e) {} render(); return; }
     if (st === 'cam' || st === 'tapo' || st === 'hittad') { dad.at = Date.now(); feedback(st === 'cam' ? 'Han har tryckt på Leta med kameran.' : st === 'tapo' ? 'Han öppnar Tapo-appen nu.' : 'PAPPA HITTADE SKORNA!', true); render(); return; }
     dad.state = st; dad.at = Date.now(); dad.open = p.indexOf('u') > 0; dad.gift = p.indexOf('g') > 0; if (p[1] && p[1][0] === 'c') dad.clues = Math.max(0, Math.min(5, parseInt(p[1].slice(1), 10) || 0));
     if (st === 'show') { dad.showT = parseFloat(p[1]); dad.showAt = Date.now(); if (isNaN(dad.showT)) dad.showT = -TM.count; feedback('Han har öppnat kistan! Använd knapparna nedanför för extra effekter.', true); }
@@ -311,7 +335,7 @@ ol li{margin-bottom:6px}
     if (cls === 'st-show') { var st = showTime(), name = CH[0][1]; for (var q = 0; q < CH.length; q++) if (st >= CH[q][0]) name = CH[q][1]; $('chapT').textContent = name; $('barI').style.width = Math.max(0, Math.min(100, (st + TM.count) / (TM.done + TM.count) * 100)).toFixed(1) + '%'; }
     var tidig = mode === 'pappa' && sek() < FRAN; $('wakeB').disabled = tidig; $('wakeB').textContent = tidig ? 'Går från midnatt till julafton' : vaken ? 'Väckt ' + kl(vaken) : 'Väck spelet'; $('wakeB').classList.toggle('klar', !!vaken); $('sleepB').hidden = !vaken;
     $('big').disabled = tidig; $('bigT').innerHTML = olast ? 'Kistan är<br>olåst' : 'Lås upp<br>kistan'; $('big').classList.toggle('klar', !!olast); $('lockB').hidden = !olast; $('big').classList.toggle('go', !olast && !!fresh && dad.state === 'ready' && (dad.gift || dad.clues >= 5));
-    $('m-pappa').classList.toggle('on', mode === 'pappa'); $('m-prov').classList.toggle('on', mode === 'prov'); document.body.classList.toggle('prov', mode === 'prov'); $('conn').textContent = connected ? 'Ansluten' : 'Inte ansluten';
+    $('gast').href = './?tomte' + (mode === 'prov' ? '&prov' : ''); $('m-pappa').classList.toggle('on', mode === 'pappa'); $('m-prov').classList.toggle('on', mode === 'prov'); document.body.classList.toggle('prov', mode === 'prov'); $('conn').textContent = connected ? 'Ansluten' : 'Inte ansluten';
   }
   function byt(m) { if (mode === m) return; mode = m; set('jk.lage', m); dad = nu(); again = {}; seen = {}; since = sek() - 5; autoPings = 0; connected = false; feedback(m === 'prov' ? 'Provläge. Inget du trycker här syns hos pappa.' : 'Nu styr du pappas app.', false); render(); connect(); history(); }
   $('m-pappa').addEventListener('click', function () { byt('pappa'); }); $('m-prov').addEventListener('click', function () { byt('prov'); });
