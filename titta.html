@@ -68,6 +68,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 @keyframes kcall{0%,100%{box-shadow:0 0 0 0 rgba(255,205,110,.0)}50%{box-shadow:0 0 0 7px rgba(255,205,110,.28),0 0 26px 6px rgba(255,190,90,.45)}}
 #snowBtn{bottom:calc(var(--sb) + 256px)}
 #peeBtn{bottom:calc(var(--sb) + 324px)}
+#micBtn{bottom:calc(var(--sb) + 392px);border-color:rgba(123,224,138,.8);color:#c4f5ce}
+#micBtn.pa{background:linear-gradient(180deg,#b6f5c2,#4fbf6c);color:#07260f;border-color:#d8ffe0;box-shadow:0 0 0 calc(var(--lv,0)*13px) rgba(123,224,138,.36),0 6px 20px rgba(0,0,0,.35)}
+#micBtn.ring{animation:mring 1.2s ease-in-out infinite}
+@keyframes mring{0%,100%{box-shadow:0 0 0 0 rgba(123,224,138,0)}50%{box-shadow:0 0 0 9px rgba(123,224,138,.32),0 0 26px 6px rgba(123,224,138,.45)}}
+#ihopChip.pratar:before{animation:prat .34s ease-in-out infinite alternate}
+@keyframes prat{from{transform:scale(1)}to{transform:scale(1.9)}}
+@media (prefers-reduced-motion:reduce){#micBtn.ring,#ihopChip.pratar:before{animation:none}#micBtn.ring{box-shadow:0 0 0 5px rgba(123,224,138,.45)}}
 #jumpBtn{right:calc(var(--sr) + 76px);bottom:calc(var(--sb) + 122px);width:62px;height:62px;border-color:rgba(242,196,109,.55)}
 #gold{position:fixed;left:calc(var(--sl) + 12px);top:calc(var(--st) + 19px);display:flex;align-items:center;gap:5px;height:34px;padding:0 9px 0 6px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font:700 12px/1 Manrope,sans-serif;color:var(--gold2);opacity:0;transition:opacity .5s;pointer-events:none;z-index:10;font-variant-numeric:tabular-nums}
 #gold.on{opacity:1}
