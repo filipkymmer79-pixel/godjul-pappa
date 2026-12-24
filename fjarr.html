@@ -91,6 +91,23 @@ ol li{margin-bottom:6px}
 .seg button.on{background:linear-gradient(180deg,#ffe9b8,#f2c46d 50%,#d99a3c);color:#2a1906}
 .prov .seg button.on{background:#8fc7ff;color:#0b1c30}
 .prov .status{border-color:rgba(143,199,255,.5)}
+/* the map: where dad is */
+#vart{margin-top:16px;padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+#vart h3{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px;font:italic 500 26px/1.1 "Bodoni Moda",Georgia,serif;color:var(--gold2)}
+#vart h3 span{font:700 12px/1 Manrope,sans-serif;color:var(--mute)}#vart h3 span.live{color:var(--ok)}
+#vText{margin:0 0 12px;font-size:15px;line-height:1.45;color:var(--ink)}#vText b{color:var(--gold2)}
+#karta{display:block;width:100%;aspect-ratio:1.12;border-radius:14px;background:#0c1730;touch-action:manipulation}
+#karta text{font-family:Manrope,sans-serif;font-weight:700;fill:#cbd6ef;text-anchor:middle;pointer-events:none}
+#karta .m{fill:#5a3a22;stroke:#7d5332;stroke-width:.03}#karta .g{fill:#1d4a34}#karta .w{fill:none;stroke:#8d5f3a;stroke-width:.16;stroke-linejoin:round}
+#karta .boll{cursor:pointer}#karta .boll circle{fill:#f6cf6e;stroke:#fff3cf}#karta .boll.tagen{opacity:.28}#karta .boll text{fill:#2a1906}
+.bl{list-style:none;margin:14px 0 0;padding:0}
+.bl li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.07)}
+.bl i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 Manrope,sans-serif;color:#2a1906;background:radial-gradient(circle at 34% 28%,#fff6d8,#f6cf6e 40%,#c98a1e)}
+.bl b{display:block;font-size:14.5px;line-height:1.25}.bl small{display:block;font-size:12.5px;line-height:1.35;color:var(--mute)}
+.bl .kn{display:flex;gap:6px}.bl button{min-height:40px;padding:0 11px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:13px;font-weight:700}
+.bl li.tagen i{background:rgba(126,224,166,.2);color:var(--ok)}.bl li.tagen b{color:var(--mute)}.bl li.tagen .kn{display:none}
+.modg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}.modg button{min-height:48px;padding:4px 6px;border-radius:13px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700;line-height:1.15}.modg button.sent{border-color:var(--gold);background:rgba(242,196,109,.14)}
+#hejda{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:9;max-width:460px;margin:0 auto;padding:16px 18px;border-radius:18px;background:linear-gradient(180deg,#ffe9b8,#f2c46d);color:#2a1906;font:700 16px/1.3 Manrope,sans-serif;box-shadow:0 18px 60px rgba(0,0,0,.6);transform:translateY(-160%);transition:transform .5s cubic-bezier(.2,1.2,.4,1)}#hejda.on{transform:none}
 .steg{display:flex;gap:14px;margin-top:16px;padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
 .sn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(242,196,109,.16);color:var(--gold2);font-weight:800;font-size:15px}
 .st2 b{font-size:16px}
@@ -119,6 +136,17 @@ ol li{margin-bottom:6px}
     <a class="ghost gul" id="inTill" href="./?tomte" target="_blank" rel="noopener" style="display:none;margin-top:14px;text-align:center">Gå in i spelet till pappa</a>
   </div>
 
+  <div id="vart" hidden>
+    <h3>Här är pappa <span id="vLive"></span></h3>
+    <p id="vText"></p>
+    <svg id="karta" viewBox="-4.5 -3.4 9 8" role="img" aria-label="Karta över spelet"></svg>
+    <details style="margin-top:12px"><summary>Hjälp honom hitta guldbollar</summary><div class="dbody">
+      <p class="small" style="margin-top:0">Vink är en liten gåta. Säg var talar om det rakt ut. Kira springer dit och skäller.</p>
+      <ul class="bl" id="bolls"></ul>
+    </div></details>
+  </div>
+  <div class="btns" id="nyare" hidden><button class="ghost gul" id="laddaB" type="button" style="flex:1 1 100%">Hämta nya versionen hos pappa</button><p class="small" style="margin:2px 2px 0">Hans spel öppnades innan det senaste kom. Tryck här så laddas det om. Bollarna han har tagit finns kvar.</p></div>
+
   <div class="steg">
     <div class="sn">1</div>
     <div class="st2"><b>Väck spelet</b><p>Spelet öppnas av sig självt hos alla som öppnar Kira-appen. Tryck här bara om det står Inte än… på skärmen.</p>
@@ -126,7 +154,7 @@ ol li{margin-bottom:6px}
   </div>
   <div class="steg">
     <div class="sn">2</div>
-    <div class="st2"><b>Kistan</b><p>Den går upp av sig själv när han har hittat alla fem guldbollarna. Fastnar han kan du låsa upp här. Sedan går han till kistan och öppnar den.</p></div>
+    <div class="st2"><b>Kistan</b><p>Den går upp av sig själv när han har fem guldbollar. Fastnar han kan du låsa upp här. Sedan går han till kistan och öppnar den.</p></div>
   </div>
   <div class="bigwrap">
     <button class="big" id="big" type="button" aria-describedby="fb">
@@ -135,11 +163,11 @@ ol li{margin-bottom:6px}
     </button>
     <button class="ghost warn" id="lockB" type="button" hidden>Lås kistan igen</button>
   </div>
-  <p class="fb" id="fb">Tryck bara om han fastnar. Annars öppnas låset när han har alla fem.</p>
+  <p class="fb" id="fb">Tryck bara om han fastnar. Annars öppnas låset när han har fem.</p>
 
   <div class="steg">
     <div class="sn">3</div>
-    <div class="st2"><b>Gå in till honom</b><p>Du blir trädgårdstomten med lyktan. Ni ser varandra, kan prata i bubblor och kasta snöboll på varandra.</p></div>
+    <div class="st2"><b>Gå in till honom</b><p>Du blir en mörk tomte med lykta och landar bredvid honom. Ni ser varandra, kan skriva till varandra och kasta snöboll. Knacka på dörren, så får han öppna. Knappen Mod har alla dina krafter.</p></div>
   </div>
   <div class="btns" style="margin:2px 0 8px"><a class="ghost gul" id="gast" href="./?tomte" target="_blank" rel="noopener" style="flex:1 1 100%;text-align:center">Gå in i spelet som tomten</a></div>
 
@@ -156,9 +184,30 @@ ol li{margin-bottom:6px}
   </section>
 
   <section>
+    <h2>Ställ till det hos honom</h2>
+    <div class="modg" id="modg"><button type="button" data-m="liten">Krymp honom</button><button type="button" data-m="stor">Gör till jätte</button><button type="button" data-m="mane">Månhopp</button><button type="button" data-m="skak">Jordbävning</button><button type="button" data-m="disco">Disco</button><button type="button" data-m="frys">Frys honom</button><button type="button" data-m="upp">Upp och ner</button><button type="button" data-m="morkt">Strömavbrott</button><button type="button" data-m="boll">Ge en guldboll</button></div>
+  </section>
+
+  <section>
     <h2>Skriv på hans skärm</h2>
     <form class="row" id="form"><input id="txt" maxlength="90" placeholder="Skriv något till pappa…" autocomplete="off" enterkeyhint="send"><button class="send" type="submit">Skicka</button></form>
     <div class="chips"><button class="chip" type="button">God jul pappa!</button><button class="chip" type="button">Du är världens bästa pappa</button><button class="chip" type="button">Titta under sängen!</button><button class="chip" type="button">Kallt… varmare… varmt!</button><button class="chip" type="button">Kram!</button></div>
+  </section>
+
+  <section>
+    <h2>Notis när han går in</h2>
+    <details>
+      <summary>Få notis på mobilen</summary>
+      <div class="dbody">
+        <ol>
+          <li>Hämta appen <b>ntfy</b> i App Store. Den är gratis.</li>
+          <li>Tryck på <b>plus</b> i ntfy, klistra in namnet nedan och tryck <b>Subscribe</b>. Säg ja till notiser.</li>
+          <li>Skicka en testnotis och kolla att den kommer.</li>
+        </ol>
+        <div class="btns"><a class="ghost gul" href="https://apps.apple.com/se/app/ntfy/id1625396347" target="_blank" rel="noopener">Hämta ntfy</a><button class="ghost" id="nKopi" type="button">Kopiera namnet</button><button class="ghost" id="nTest" type="button">Skicka testnotis</button></div>
+        <p class="small">Notisen kommer när han har tagit sina första steg i spelet, vid varje guldboll, när han öppnar kistan och när han hittar skorna. Din egen mobil räknas inte. Är Julknappen öppen plingar den också.</p>
+      </div>
+    </details>
   </section>
 
   <section>
@@ -204,15 +253,21 @@ ol li{margin-bottom:6px}
     <details>
       <summary>Facit: här är allt gömt</summary>
       <div class="dbody">
-        <p><b>De fem guldbollarna</b></p>
+        <p><b>Guldbollarna</b></p>
+        <p>Det finns många fler än fem. Vilka fem som helst öppnar kistan.</p>
+        <p><b>De här syns om man tittar:</b></p>
+        <ul><li>På bron, vid lyktan till höger.</li><li>På spiselhyllan, till höger om klockan.</li><li>På bänken vid matbordet, på sidan mot brasan.</li><li>På golvet under granen.</li></ul>
+        <p><b>De här är gömda:</b></p>
         <ol>
           <li>I grytan i köket. Han måste lyfta på locket.</li>
-          <li>Inne i kakan på matbordet. Han måste äta upp den, fem tuggor. Bollen ligger på brädan när kakan är slut. Efter en stund står det en ny kaka där.</li>
-          <li>Bakom en av de åtta böckerna på hyllan ovanför sängen. Det är den femte från vänster. När han drar ut den rullar bollen ut på golvet.</li>
-          <li>I snögubben. Han måste smälta, och det gör han om pappa kissar på honom. Bollen ligger kvar i pölen.</li>
+          <li>Inne i kakan på matbordet. Han måste äta upp den, fem tuggor. Efter en stund står det en ny kaka där.</li>
+          <li>Bakom en av de åtta böckerna på hyllan ovanför sängen, den femte från vänster. Den rullar ut på golvet.</li>
+          <li>I snögubben. Han smälter om pappa kissar på honom.</li>
           <li>På utedasset i skogen. Det är upptaget när han knackar, så han får vänta lite.</li>
+          <li>Inne i den stora snöbollen på gården. Den smälter om pappa kissar på den.</li>
         </ol>
-        <p class="small">Inget i spelet visar var de ligger, och Kira hjälper inte till längre. Gå in som tomten om du vill ropa kallt och varmt.</p>
+        <p><b>De här får han när han klarar något:</b> fyra rätt på quizen, tipspromenaden, gröten till tomten, att hitta Saka, Spurs-gubben, burkarna, ett mål på straffarna, en fisk, vaken, kanonen, snölyktan, stjärnbilderna, pilen och att få Kira att sjunga.</p>
+        <p class="small">Har han inte hittat något på några minuter viskar spelet en liten gåta. Den säger aldrig rakt ut var något är.</p>
         <p><b>Arsenal</b></p>
         <ul>
           <li>Quizen är på svarta tavlan ovanför tv:n. Klarar han fem av sju väntar en salut när han går ut på gården.</li>
@@ -240,7 +295,7 @@ ol li{margin-bottom:6px}
           <li>Tomten flyger förbi månen av sig själv någon gång då och då. Du kan också skicka honom härifrån.</li>
           <li>Klappa Kira två gånger, så kan han be henne sjunga.</li>
         </ul>
-        <p class="small">Har hans telefon ont om minne hoppar spelet över skogen. Då ligger femte guldbollen i den röda julstrumpan till höger om brasan.</p>
+        <p class="small">Har hans telefon ont om minne hoppar spelet över skogen. Då ligger dassets guldboll i den röda julstrumpan till höger om brasan.</p>
       </div>
     </details>
     <details>
@@ -265,6 +320,7 @@ ol li{margin-bottom:6px}
     </details>
   </section>
   <p class="conn" id="conn"></p>
+  <div id="hejda" role="alert"></div>
 </main>
 <script>
 (()=>{var g=typeof window<"u"&&window.__LIVEHOSTS||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://mqtt.eclipseprojects.io:443/mqtt"];var f=new TextEncoder,v=new TextDecoder,w=n=>[...new Uint8Array(n)].map(t=>(t<16?"0":"")+t.toString(16)).join(""),m=n=>w(crypto.getRandomValues(new Uint8Array(n||6))),r=(...n)=>{let t=n.reduce((s,o)=>s+o.length,0),e=new Uint8Array(t),i=0;return n.forEach(s=>{e.set(s,i),i+=s.length}),e},d=n=>{let t=f.encode(n);return r(new Uint8Array([t.length>>8,t.length&255]),t)},u=(n,t)=>{let e=[],i=t.length;do{let s=i%128;i=Math.floor(i/128),i>0&&(s|=128),e.push(s)}while(i>0);return r(new Uint8Array([n,...e]),t)},y=class{constructor(t,e,i){this.url=t,this.topic=e,this.on=i,this.ok=!1,this.dead=!1,this.n=0,this.open()}open(){if(this.dead)return;let t;try{t=new WebSocket(this.url,["mqtt"])}catch{this.again();return}t.binaryType="arraybuffer",this.ws=t,this.buf=new Uint8Array(0),t.onopen=()=>t.send(u(16,r(d("MQTT"),new Uint8Array([4,2,0,50]),d("jk"+m(8))))),t.onmessage=e=>{try{this.feed(new Uint8Array(e.data))}catch(i){console.warn("post",i)}},t.onclose=()=>{if(this.ws!==t)return;let e=this.ok;this.ok=!1,clearInterval(this.ka),e&&this.on(null,this),this.again()},t.onerror=()=>{}}again(){this.dead||(this.n++,clearTimeout(this.tm),this.tm=setTimeout(()=>this.open(),Math.min(12e3,700*this.n)))}feed(t){let e=this.buf.length?r(this.buf,t):t;for(;!(e.length<2);){let i=1,s=1,o=0,a;do{if(i>=e.length){this.buf=e;return}a=e[i++],o+=(a&127)*s,s*=128}while(a&128);if(e.length<i+o)break;let c=e[0]>>4,h=e.subarray(i,i+o);if(e=e.subarray(i+o),c===2){if(h[1]){this.ws.close();return}this.ws.send(u(130,r(new Uint8Array([0,1]),d(this.topic),new Uint8Array([0])))),clearInterval(this.ka),this.ka=setInterval(()=>{try{this.ws.send(new Uint8Array([192,0]))}catch{}},25e3)}else if(c===9)this.ok=!0,this.n=0,this.on("ok",this);else if(c===3){let l=h[0]<<8|h[1];this.on(h.slice(2+l),this)}}this.buf=e.slice()}send(t,e,i){return!this.ok||this.ws.readyState!==1||this.ws.bufferedAmount>3e5?!1:(this.ws.send(u(i?49:48,r(d(t),e))),!0)}close(){this.dead=!0,clearTimeout(this.tm),clearInterval(this.ka);try{this.ws.close()}catch{}}},p=class{constructor(t,e,i){this.side=e,this.on=i,this.L=[],this.seen=[],this.ready=this.start(t)}async start(t){let e=async i=>crypto.subtle.digest("SHA-256",f.encode(i));this.key=await crypto.subtle.importKey("raw",await e(t+":nyckel"),"AES-GCM",!1,["encrypt","decrypt"]),this.base="jk/"+w(await e(t+":rum")).slice(0,28)+"/",!this.dead&&(this.L=g.map(i=>new y(i,this.base+this.side,(s,o)=>{if(s==="ok"||s===null){this.on(s==="ok"?"up":"down",null,o);return}this.open(s,o)})))}get up(){return this.L.filter(t=>t.ok).length}async open(t,e){try{let i=w(t.subarray(0,8));if(this.seen.indexOf(i)>=0)return;this.seen.push(i),this.seen.length>300&&this.seen.splice(0,100);let s=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:t.subarray(0,12)},this.key,t.subarray(12)));s[0]===1?this.on("msg",JSON.parse(v.decode(s.subarray(1))),e):s[0]===2&&this.on("pic",s.slice(1),e)}catch{}}async send(t,e,i,s){let o=crypto.getRandomValues(new Uint8Array(12)),a=e instanceof Uint8Array?r(new Uint8Array([2]),e):r(new Uint8Array([1]),f.encode(JSON.stringify(e))),c=r(o,new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:o},this.key,a))),h=!1;return(i&&i.ok?[i]:this.L).forEach(l=>{l.send(this.base+t,c,s)&&(h=!0)}),h}close(){this.dead=!0,this.L.forEach(t=>t.close())}};window.__LINJE=(n,t)=>window.crypto&&crypto.subtle&&window.WebSocket?new p("cZJI6LklOIn7DkXUKdLdBxpQ:styr:"+n,"f",t):null;})();
@@ -293,7 +349,7 @@ ol li{margin-bottom:6px}
   /* två linjer till spelet: brevlådan (ntfy, som sparar men bara tar emot ett visst antal brev per dygn) och direktlinjen (tre öppna tjänster samtidigt) */
   var LN = null, lnAt = 0, ntPing = 0;
   function lnUpp() { return !!(LN && LN.up > 0); }
-  function linje() { if (LN) { try { LN.close(); } catch (e) {} LN = null; } if (!window.__LINJE) return; try { LN = window.__LINJE(TOPIC(), function (k, m) { if (k === 'up') { render(); LN && LN.send('p', { c: 'ping' }); } else if (k === 'msg' && m && typeof m.m === 'string') { lnAt = Date.now(); take(m.m, sek(), true); } }); } catch (e) { LN = null; } }
+  function linje() { if (LN) { try { LN.close(); } catch (e) {} LN = null; } if (!window.__LINJE) return; try { LN = window.__LINJE(TOPIC(), function (k, m) { if (k === 'up') { render(); if (LN) { LN.send('p', { c: 'ping' }); LN.send('p', { c: 'vars' }); } } else if (k === 'msg' && m && typeof m.m === 'string') { lnAt = Date.now(); take(m.m, sek(), true); } else if (k === 'msg' && m && m.l) { lnAt = Date.now(); vars(m.l); } }); } catch (e) { LN = null; } }
   function brev(m, delay) { return fetch('https://ntfy.sh/' + TOPIC() + (delay ? '?delay=' + delay : ''), { method: 'POST', body: m }).then(function (r) { if (!r.ok) throw new Error(r.status); return true; }); }
   function send(m, delay) {
     if (delay) return brev(m, delay); var viktig = /@\d{9,11}$/.test(m), a = lnUpp() ? LN.send('p', { c: m }, null, /^(wake|unlock|sleep|lock|reset)@/.test(m)) : Promise.resolve(false);
@@ -315,7 +371,7 @@ ol li{margin-bottom:6px}
   /* har hans app hört av sig de senaste tolv timmarna? */
   function history() { fetch('https://ntfy.sh/' + TOPIC() + '-svar/json?poll=1&since=12h').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { String(t || '').split('\n').forEach(function (l) { var m; try { m = JSON.parse(l); } catch (e) { return; } if (m && (!m.event || m.event === 'message')) take(String(m.message || ''), m.time || 0, false); }); render(); }).catch(function () {}); }
   function take(msg, t, live) {
-    if (msg.indexOf('s:') !== 0) return; var vem = '', p = msg.slice(2).split(':').filter(function (x, i) { if (i && /^w[abfmhv]$/.test(x)) { vem = x.charAt(1); return false; } return true; }), st = p[0], k = p.indexOf('k') > 0;
+    if (msg.indexOf('s:') !== 0) return; var vem = '', p = msg.slice(2).split(':').filter(function (x, i) { if (i && /^w[abfmhv]$/.test(x)) { vem = x.charAt(1); return false; } return true; }), st = p[0], k = p.indexOf('k') > 0; var inS = 0, posS = null; p.forEach(function (x) { if (/^i\d{9,11}$/.test(x)) inS = Number(x.slice(1)); else if (/^p-?[\d.]+_-?[\d.]+_\d+$/.test(x)) posS = x.slice(1).split('_').map(Number); }); if (live && (inS || posS)) vars({ p: posS, i: inS, w: vem, s: st, brev: 1 });
     if (live && mode === 'pappa' && st !== 'tel') { var F = folk[vem || '?'] || (folk[vem || '?'] = {}); F.at = Date.now(); if (/^(locked|ready|show|done|tap|sleep)$/.test(st)) F.st = st; if (p[1] && p[1].charAt(0) === 'c') F.c = parseInt(p[1].slice(1), 10) || 0; }
     if (/[fmhv]/.test(vem)) { if (live) render(); return; }      // någon annan än pappa: syns i listan men styr inte statusen if (st === 'tel') { if (live && mode === 'pappa' && /^[a-z0-9]{4}$/.test(p[2] || '')) { tels[p[2]] = { v: p[1], at: Date.now(), t0: tels[p[2]] ? tels[p[2]].t0 : t }; if (mem('vaken')) om('hit:' + p[2], mem('vaken')); render(); } return; } if (live) dad.k = k;
     if (t > mem('sedd')) mem('sedd', t); if (st === 'hittad') mem('hittad', t); if (!live) return;
@@ -334,6 +390,70 @@ ol li{margin-bottom:6px}
   }
   function om(c, te) { if (Date.now() - (again[c] || 0) < 12000) return; again[c] = Date.now(); send(c + '@' + te).catch(function () {}); }
 
+  /* ---------- kartan: var pappa är, vad han tittar på och var guldbollarna ligger */
+  var PL9 = {}, spar = [], vAt = 0, area = '', bjoAt = 0;
+  var BOLL = [
+    { i: 5, x: 0.80, y: -4.36, n: 'På bron', w: 'Vid lyktan till höger om dörren', v: 'Det blänker till vid trappan.', s: 'Kolla på bron, vid lyktan till höger om dörren.' },
+    { i: 6, x: 0.50, y: 1.99, n: 'Spiselhyllan', w: 'Till höger om klockan', v: 'Ovanför elden är det varmt och skönt att ligga.', s: 'Titta på hyllan ovanför brasan, bredvid klockan.' },
+    { i: 7, x: 0.95, y: 0.20, n: 'Bänken', w: 'Vid matbordet, på sidan mot brasan', v: 'Någon har glömt något på bänken.', s: 'Titta på bänken vid matbordet, på sidan mot brasan.' },
+    { i: 8, x: 2.16, y: 1.80, n: 'Granen', w: 'På golvet, längst in under grenarna', v: 'Allt under en gran är inte paket.', s: 'Titta på golvet under granen.' },
+    { i: 0, x: 3.56, y: 0.43, n: 'Grytan', w: 'Lyft på locket', v: 'Något puttrar fast ingen rör om.', s: 'Gå till köket och lyft på locket på grytan.' },
+    { i: 1, x: 0.69, y: -0.55, n: 'Kakan', w: 'Ät upp den, fem tuggor', v: 'Den som tar en bit till får kanske mer än kaka.', s: 'Ät upp hela kakan på bordet. Fem tuggor.' },
+    { i: 2, x: -3.60, y: 0.29, n: 'Böckerna', w: 'Femte boken från vänster', v: 'Den som läser i sängen hittar mer än ord.', s: 'Dra ut den femte boken från vänster, på hyllan över sängen.' },
+    { i: 9, x: 2.12, y: -7.62, n: 'Stora snöbollen', w: 'Kissa på den tills den smälter', v: 'Snö är bara vatten som väntar på något varmt.', s: 'Kissa på den stora snöbollen på gården.' },
+    { i: 3, x: 3.35, y: -8.90, n: 'Snögubben', w: 'Kissa på honom tills han smälter', v: 'Han där ute har alltid varit lite mjuk inuti.', s: 'Kissa på snögubben tills han smälter helt.' },
+    { i: 4, x: -5.20, y: -36.70, n: 'Utedasset', w: 'Knacka och vänta tills det blir ledigt', v: 'Ibland får man knacka och vänta på sin tur.', s: 'Knacka på utedasset i skogen och vänta tills det är ledigt.' }
+  ];
+  var ORT = [[0.15, -0.55, 'vid matbordet', 1.5], [0, 1.55, 'framför brasan', 1.3], [2.9, 1.9, 'vid granen', 1.2], [2.3, 0.9, 'vid kistan', 1.0], [-3.0, -0.4, 'vid sängen', 1.5], [-3.4, 1.6, 'framför tv:n', 1.1], [3.3, 0.1, 'vid köksbänken', 1.2], [3.2, -1.3, 'vid vedspisen', 1.0], [-1.6, -2.6, 'vid skivspelaren', 1.0], [0, -2.7, 'vid dörren', 0.9], [-3.2, 2.5, 'vid skåpet', 1.0], [-2.0, 2.6, 'vid golvklockan', 0.9], [2.4, -2.6, 'vid fönstret', 1.0],
+    [0, -3.9, 'på bron', 1.4], [3.35, -8.9, 'vid snögubben', 1.7], [2.12, -7.62, 'vid stora snöbollen', 1.3], [-2.1, -10.05, 'vid kanonen', 1.8], [1.8, -10.35, 'vid snölyktan', 1.2], [0, -14.6, 'vid grinden', 1.6], [-0.4, -6.8, 'på stigen fram till stugan', 2.2],
+    [-4.95, -36.9, 'vid utedasset', 2.4], [0.4, -33.6, 'vid elden', 2.6], [9, -33.6, 'vid bastun', 2.4], [6.4, -39.6, 'på isen', 4.8], [6.4, -37.4, 'framför målet', 1.4], [-2.75, -36, 'vid raketlådan', 1.2], [3, -39.7, 'vid pimpelhålet', 1.1]];
+  function ort(x, y) { var b = null, bd = 9; ORT.forEach(function (q) { var d = Math.sqrt((q[0] - x) * (q[0] - x) + (q[1] - y) * (q[1] - y)) / q[3]; if (d < bd) { bd = d; b = q; } }); var hus = y > -3.05 ? 'i stugan' : y > -15.3 ? 'på gården' : 'i skogen'; return (bd < 1.05 ? b[2] + (hus === 'i stugan' || b[2] === 'på isen' ? '' : ' ' + hus) : hus).replace('på bron på gården', 'på bron').replace('vid bastun i skogen', 'vid bastun').replace('på stigen fram till stugan på gården', 'på stigen fram till stugan'); }
+  function pappa9() { var b = null, bk = -1; Object.keys(PL9).forEach(function (w) { var q = PL9[w]; if (w === 'f' || Date.now() - q.at > 90000) return; var k = (w === 'a' || w === 'b' ? 3 : w === '' ? 2 : 1) * 1e14 + q.at; if (k > bk) { bk = k; b = q; } }); return b; }
+  var NAMN = { a: 'Pappa', b: 'Pappa', m: 'Mamma', h: 'Hundvakten', v: 'Veterinären', '': 'Någon på länken' };
+  function vars(o) {
+    var w = o.w || '', q = PL9[w] || (PL9[w] = { w: w, spar: [] }); if (o.brev && q.l && Date.now() - q.at < 9000) { if (o.i) q.i = o.i; return; } q.at = Date.now(); if (o.p) { q.p = o.p; var L = q.spar, e = L[L.length - 1]; if (!e || Math.abs(e[0] - o.p[0]) + Math.abs(e[1] - o.p[1]) > 0.25) { L.push([o.p[0], o.p[1]]); if (L.length > 70) L.shift(); } } if (!o.brev) { q.l = 1; q.a = o.a || ''; q.o = o.o || []; q.h = o.h; q.u = o.u; q.v = o.v; } q.s = o.s; if (o.i) q.i = o.i;
+    if (q.i && w !== 'f' && q.i > Number(get(K('inne')) || 0) + 60) { set(K('inne'), q.i); hejda((NAMN[w] || 'Någon') + ' är inne i spelet nu!' + (w === '' ? ' Via länken, inte din egen mobil.' : '')); }
+    karta();
+  }
+  var ljud = null; function pling() { try { ljud = ljud || new (window.AudioContext || window.webkitAudioContext)(); if (ljud.state === 'suspended') ljud.resume(); [[784, 0], [988, 0.14], [1175, 0.28], [1568, 0.42]].forEach(function (q) { var o = ljud.createOscillator(), g = ljud.createGain(), t = ljud.currentTime + 0.05 + q[1]; o.frequency.value = q[0]; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.7); o.connect(g); g.connect(ljud.destination); o.start(t); o.stop(t + 0.8); }); } catch (e) {} }
+  document.addEventListener('pointerdown', function () { try { ljud = ljud || new (window.AudioContext || window.webkitAudioContext)(); ljud.resume(); } catch (e) {} }, { once: true });
+  function hejda(t) { var h = $('hejda'); h.textContent = t; h.classList.add('on'); pling(); try { navigator.vibrate && navigator.vibrate([80, 60, 160]); } catch (e) {} document.title = t; clearTimeout(hejda.t); hejda.t = setTimeout(function () { h.classList.remove('on'); document.title = 'Julknappen'; }, 9000); }
+  $('hejda').addEventListener('click', function () { $('hejda').classList.remove('on'); });
+  var NS = 'http://www.w3.org/2000/svg'; function el9(n, a, p, t) { var e = document.createElementNS(NS, n); Object.keys(a || {}).forEach(function (k) { e.setAttribute(k, a[k]); }); if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; }
+  var K9 = null; function rita() {
+    if (K9) return; var S = $('karta'); K9 = { b: {} };
+    var R = function (a, c, t, fs) { el9('rect', { x: a[0], y: -a[3], width: a[2] - a[0], height: a[3] - a[1], rx: 0.07, 'class': c }, S); if (t) el9('text', { x: (a[0] + a[2]) / 2, y: -(a[1] + a[3]) / 2 + (fs || 0.24) * 0.35, 'font-size': fs || 0.24 }, S, t); }, C = function (x, y, r, c, t, fs, dy) { el9('circle', { cx: x, cy: -y, r: r, 'class': c }, S); if (t) el9('text', { x: x, y: -y + (dy || 0) + (fs || 0.24) * 0.35, 'font-size': fs || 0.24 }, S, t); };
+    // marken, isen, stigen
+    el9('rect', { x: -16, y: -6, width: 34, height: 62, fill: '#13244a' }, S); el9('rect', { x: -7.2, y: 2.9, width: 14.4, height: 12, rx: 0.5, fill: '#1c3263' }, S); el9('ellipse', { cx: 6.4, cy: 39.6, rx: 5.4, ry: 4.1, fill: '#4d7fb4' }, S); el9('text', { x: 6.4, y: 41.6, 'font-size': 0.8 }, S, 'Isen');
+    el9('path', { d: 'M0 3.4 V14.8 C-.4 18 .8 21 .4 24 S1.6 29 .6 33 M.6 33 L-3.4 36.4 M.6 33 L6 36.4 M.6 33 L8.4 34.6', fill: 'none', stroke: '#33508f', 'stroke-width': 1.1, 'stroke-linecap': 'round' }, S);
+    [[-5.4, -6.6, 1.2], [4.7, -10.9, 1], [-4.3, -12.4, 0.9], [5.5, -6.4, 1.2], [2.55, -13.2, 0.7], [-1.95, -21.4, 1.3], [4.1, -22.4, 1.5], [-2.5, -25.4, 1.2], [4.6, -28.3, 1.4], [-6.9, -40.4, 1.5], [0.2, -45.2, 1.3], [13.2, -35.6, 1.5]].forEach(function (f) { C(f[0], f[1], f[2], 'g'); });
+    el9('rect', { x: -4.1, y: -3.1, width: 8.2, height: 6.2, rx: 0.1, fill: '#3a2616' }, S); el9('path', { d: 'M-.5 3.05 H-4.05 V-3.05 H4.05 V3.05 H.5', 'class': 'w' }, S);
+    R([-1.12, -1.03, 1.42, -0.07], 'm', 'Matbord'); R([-1.0, -1.52, 1.3, -1.16], 'm'); R([-1.0, 0.05, 1.3, 0.36], 'm'); R([-1.4, 1.75, 1.4, 3.0], 'm', 'Brasa', 0.3); R([-3.9, -1.72, -2.42, 0.85], 'm', 'Säng', 0.3); R([-3.7, 2.35, -2.75, 3.0], 'm', 'Skåp', 0.2); R([-3.95, 1.14, -3.30, 2.10], 'm', 'Tv', 0.24); R([3.3, -0.55, 4.0, 0.72], 'm', 'Kök', 0.22); R([3.12, -1.75, 4.0, -0.72], 'm', 'Spis', 0.22); R([-2.25, -3.0, -0.98, -2.36], 'm', 'Skivor', 0.22); C(2.45, 1.0, 0.42, 'm', 'Kista', 0.22); C(3.0, 2.28, 0.72, 'g', 'Gran', 0.26); el9('text', { x: 0, y: 2.95, 'font-size': 0.22 }, S, 'Dörr');
+    C(3.35, -8.9, 0.42, 's', 'Snögubbe', 0.42, 0.95); C(2.12, -7.62, 0.3, 's', '', 0.4); C(-2.1, -10.05, 0.5, 'm', 'Kanon', 0.42, 1); C(1.8, -10.35, 0.34, 's', 'Snölykta', 0.42, 0.8); el9('text', { x: 0, y: 15.35, 'font-size': 0.42 }, S, 'Grind');
+    R([-5.7, -37.6, -4.2, -36.2], 'm', 'Dass', 0.7); R([7.5, -34.8, 10.5, -32.3], 'm', 'Bastu', 0.8); C(0.4, -33.6, 0.7, 'e', 'Eld', 0.75, 1.5); R([5.1, -42.7, 7.7, -42.2], 's', '', 0.7); el9('text', { x: 6.4, y: 43.9, 'font-size': 0.7 }, S, 'Mål'); [].forEach.call(S.querySelectorAll('.s'), function (e) { e.setAttribute('fill', '#dfe9ff'); }); [].forEach.call(S.querySelectorAll('.e'), function (e) { e.setAttribute('fill', '#ff9a3c'); });
+    K9.spar = el9('polyline', { fill: 'none', stroke: '#7ee0a6', 'stroke-opacity': 0.55, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, S);
+    BOLL.forEach(function (b, n) { var g = el9('g', { 'class': 'boll', transform: 'translate(' + b.x + ' ' + -b.y + ')' }, S), k = el9('g', {}, g); el9('circle', { r: 0.17, 'stroke-width': 0.03 }, k); el9('text', { y: 0.075, 'font-size': 0.2 }, k, n + 1); K9.b[b.i] = { g: g, k: k }; });
+    var h = K9.du = el9('g', {}, S), z = K9.duK = el9('g', {}, h); K9.kil = el9('path', { d: 'M0 0 L-.62 -1.25 A1.4 1.4 0 0 1 .62 -1.25 Z', fill: '#fff', 'fill-opacity': 0.28 }, z); el9('circle', { r: 0.24, fill: '#ff3b3b', stroke: '#fff', 'stroke-width': 0.07 }, z); K9.puls = el9('circle', { r: 0.24, fill: 'none', stroke: '#ff8080', 'stroke-width': 0.05 }, z); var an = el9('animate', { attributeName: 'r', values: '.24;.75', dur: '1.5s', repeatCount: 'indefinite' }, K9.puls); an = el9('animate', { attributeName: 'opacity', values: '.9;0', dur: '1.5s', repeatCount: 'indefinite' }, K9.puls);
+    var U = $('bolls'); BOLL.forEach(function (b, n) { var li = document.createElement('li'), i = document.createElement('i'), d = document.createElement('div'), t = document.createElement('b'), m = document.createElement('small'), kn = document.createElement('div'); i.textContent = n + 1; t.textContent = b.n; m.textContent = b.w; d.append(t, m); kn.className = 'kn'; [['Vink', function () { return send('visk:' + b.v).then(function () { if (!nyVersion()) return send('txt:' + b.v); }); }, 'Gåtan är skickad.'], ['Säg var', function () { return send('txt:' + b.s); }, 'Skickat: ' + b.s], ['Kira', function () { return send('kira:' + b.i); }, 'Kira springer dit.']].forEach(function (q) { var B = document.createElement('button'); B.type = 'button'; B.textContent = q[0]; B.addEventListener('click', function () { q[1]().then(function () { feedback(q[2], true); B.textContent = 'Skickat'; setTimeout(function () { B.textContent = q[0]; }, 1500); }).catch(function () { feedback('Kunde inte skicka. Kolla nätet.', true); }); }); kn.appendChild(B); }); li.append(i, d, kn); U.appendChild(li); b.li = li; });
+  }
+  function nyVersion() { var q = pappa9(); return !!(q && q.v >= 26); }
+  var SE = { stuga: [-4.5, -3.4, 9, 8.04], gard: [-7.4, 2.4, 14.8, 13.2], skog: [-9.5, 14.2, 24.5, 32.4] }, vb = null;
+  function karta() {
+    var q = pappa9(), B = $('vart'); if (!q || !q.p || (q.s !== 'ready' && q.s !== 'done' && q.s !== 'show')) { B.hidden = true; return; } B.hidden = false; rita();
+    var x = q.p[0], y = q.p[1], a = y > -3.4 ? 'stuga' : y > -15.4 ? 'gard' : 'skog', V = SE[a], S = $('karta'), z = V[2] / 9, sek9 = Math.round((Date.now() - q.at) / 1000), lv = $('vLive'); if (area !== a) { area = a; S.setAttribute('viewBox', V.join(' ')); }
+    K9.du.setAttribute('transform', 'translate(' + x + ' ' + -y + ') rotate(' + -q.p[2] + ')'); K9.duK.setAttribute('transform', 'scale(' + Math.min(3, z * 1.0).toFixed(2) + ')'); K9.spar.setAttribute('points', q.spar.map(function (p) { return p[0] + ',' + -p[1]; }).join(' ')); K9.spar.setAttribute('stroke-width', (0.07 * z).toFixed(2));
+    var tagna = q.o || [], nar = null, nd = 1e9; BOLL.forEach(function (b) { var t = tagna.indexOf(b.i) >= 0, k = K9.b[b.i]; k.g.setAttribute('class', 'boll' + (t ? ' tagen' : '')); k.k.setAttribute('transform', 'scale(' + Math.min(3.2, z).toFixed(2) + ')'); b.li.className = t ? 'tagen' : ''; b.li.querySelector('small').textContent = t ? 'Den har han tagit' : b.w; if (!t) { var d = Math.sqrt((b.x - x) * (b.x - x) + (b.y - y) * (b.y - y)); if (d < nd) { nd = d; nar = b; } } });
+    lv.className = q.l && sek9 < 14 && !q.h ? 'live' : ''; lv.textContent = q.h ? 'Lagt undan mobilen' : sek9 < 14 ? 'Live' : 'för ' + sek9 + ' s sedan';
+    var T = $('vText'); T.textContent = ''; var add = function (t, b) { var e = document.createElement(b ? 'b' : 'span'); e.textContent = t; T.appendChild(e); }, vem = NAMN[q.w] || 'Pappa'; add(vem + ' är '); add(ort(x, y), 1); add('.'); if (q.a) { add(' Han tittar på: '); add(q.a, 1); add('.'); }
+    if (nar && !q.u) { add(' Närmaste guldboll är '); add(nar.n.toLowerCase(), 1); add(', ' + (nd < 10 ? nd.toFixed(1).replace('.', ',') : Math.round(nd)) + ' m bort.' + (nd < 1.3 ? ' Det bränns!' : nd < 2.6 ? ' Varmt!' : '')); } else if (q.u) add(' Kistan är olåst.'); if (q.i) add(' Han gick in ' + kl(q.i) + '.');
+  }
+  [].forEach.call(document.querySelectorAll('#modg button'), function (b) { b.addEventListener('click', function () { send('mod:' + b.getAttribute('data-m')).then(function () { b.classList.add('sent'); setTimeout(function () { b.classList.remove('sent'); }, 1100); feedback('Skickat: ' + b.textContent + '.', false); }).catch(function () { feedback('Kunde inte skicka. Kolla nätet.', true); }); }); });
+  $('laddaB').addEventListener('click', function () { var te = sek(), b = $('laddaB'); b.disabled = true; b.textContent = 'Laddar om hos honom…'; var slut = function () { setTimeout(function () { b.disabled = false; b.textContent = 'Hämta nya versionen hos pappa'; bjoAt = Date.now() + 60000; render(); }, 9000); }; if (nyVersion()) { send('ladda@' + te).then(slut, slut); return; } send('sleep@' + te).then(function () { setTimeout(function () { state('wake', te + 2).then(function () { mem('vaken', te + 2); feedback('Hans spel laddas om. Han trycker på Gå till stugan igen.', true); slut(); }, slut); }, 2600); }, slut); });
+  $('nKopi').addEventListener('click', function () { var t = TOPIC() + '-notis', b = $('nKopi'), klar = function () { b.textContent = 'Kopierat'; setTimeout(function () { b.textContent = 'Kopiera namnet'; }, 2200); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(klar, function () { window.prompt('Kopiera namnet', t); }); else window.prompt('Kopiera namnet', t); });
+  $('nTest').addEventListener('click', function () { fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify({ topic: TOPIC() + '-notis', title: 'Det funkar!', message: 'Så här ser det ut när pappa går in i spelet.', tags: ['christmas_tree'], priority: 4 }) }).then(function (r) { feedback(r.ok ? 'Testnotisen är skickad. Den kommer om några sekunder.' : 'Det gick inte att skicka testnotisen.', true); }).catch(function () { feedback('Det gick inte att skicka testnotisen.', true); }); });
+  set('jk.filip', 1);      // den här mobilen är Filips, så att spelet aldrig tar den för pappas
+  setInterval(function () { if (document.hidden) return; if (lnUpp()) LN.send('p', { c: 'vars' }); }, 15000); setInterval(function () { if (!document.hidden) karta(); }, 1000);
+
   var fb = $('fb'); function feedback(t, hot) { fb.textContent = t; fb.classList.toggle('hot', !!hot); }
   function showTime() { return dad.showT == null ? null : dad.showT + (Date.now() - dad.showAt) / 1000; }
   function render() {
@@ -348,9 +468,9 @@ ol li{margin-bottom:6px}
     }
     else if (dad.state === 'sleep') { cls = 'st-wait'; t = who + (dad.k ? ' har Kira-appen öppen' : ' har öppnat länken'); s = vaken ? 'Spelet vaknar nu…' : dad.k ? 'Han ser Kira som vanligt. Tryck Väck spelet när du vill.' : 'Tryck Väck spelet, så börjar det hos honom.'; }
     else if (dad.state === 'locked') { cls = 'st-wait'; t = who + ' ser startsidan'; s = 'Han har inte gått in i skogen än.'; }
-    else if (dad.state === 'ready' && dad.open) { cls = 'st-go'; t = dad.clues >= 5 ? who + ' har alla fem!' : 'Kistan är olåst'; s = (dad.clues >= 5 ? 'Kistan gick upp. ' : '') + 'Nu ska ' + (mode === 'prov' ? 'du' : 'han') + ' gå fram till kistan vid granen och öppna den.'; }
+    else if (dad.state === 'ready' && dad.open) { cls = 'st-go'; t = dad.clues >= 5 ? who + ' har fem guldbollar!' : 'Kistan är olåst'; s = (dad.clues >= 5 ? 'Kistan gick upp. ' : '') + 'Nu ska ' + (mode === 'prov' ? 'du' : 'han') + ' gå fram till kistan vid granen och öppna den.'; }
     else if (dad.state === 'ready' && dad.gift) { cls = 'st-go'; t = who + ' står vid kistan!'; s = 'Lås upp nu.'; }
-    else if (dad.state === 'ready') { cls = dad.clues >= 5 ? 'st-go' : 'st-wait'; t = dad.clues >= 5 ? who + ' har alla guldbollar!' : who + ' letar guldbollar'; s = dad.clues >= 5 ? 'Kistan är låst av dig. Lås upp den nu.' : dad.clues + ' av 5 hittade. Kistan går upp av sig själv när ' + (mode === 'prov' ? 'du' : 'han') + ' har alla.'; }
+    else if (dad.state === 'ready') { var q9 = pappa9(), inn = q9 && q9.i, vet = q9 && (q9.l || q9.i); cls = dad.clues >= 5 || inn ? 'st-go' : 'st-wait'; t = dad.clues >= 5 ? who + ' har fem guldbollar!' : inn ? who + ' är inne i spelet' : vet ? who + ' har öppnat spelet' : who + ' letar guldbollar'; s = dad.clues >= 5 ? 'Kistan är låst av dig. Lås upp den nu.' : (inn ? 'Gick in ' + kl(inn) + '. ' : vet ? 'Har inte börjat gå än. ' : '') + dad.clues + ' av 5 guldbollar. Kistan går upp av sig själv när ' + (mode === 'prov' ? 'du' : 'han') + ' har fem.'; }
     else if (dad.state === 'tap') { cls = 'st-wait'; t = 'Väntar på att han trycker Öppna'; }
     else if (dad.state === 'show') { cls = 'st-show'; t = 'Showen pågår'; }
     else if (dad.state === 'done') { cls = 'st-wait'; t = 'Paketet är öppnat'; s = 'Nu ska han leta efter skorna med kameran.'; }
@@ -362,10 +482,11 @@ ol li{margin-bottom:6px}
     if (cls === 'st-show') { var st = showTime(), name = CH[0][1]; for (var q = 0; q < CH.length; q++) if (st >= CH[q][0]) name = CH[q][1]; $('chapT').textContent = name; $('barI').style.width = Math.max(0, Math.min(100, (st + TM.count) / (TM.done + TM.count) * 100)).toFixed(1) + '%'; }
     var tidig = mode === 'pappa' && sek() < FRAN; $('wakeB').disabled = tidig; $('wakeB').textContent = tidig ? 'Går från midnatt till julafton' : vaken ? 'Väckt ' + kl(vaken) : 'Väck spelet'; $('wakeB').classList.toggle('klar', !!vaken); $('sleepB').hidden = !vaken;
     var uppe = olast || (fresh && dad.open); $('big').disabled = tidig; $('bigT').innerHTML = uppe ? 'Kistan är<br>olåst' : 'Lås upp<br>kistan'; $('big').classList.toggle('klar', !!uppe); $('lockB').hidden = !uppe; $('big').classList.toggle('go', !uppe && !!fresh && dad.state === 'ready' && (dad.gift || dad.clues >= 5));
-    $('gast').href = './?tomte' + (mode === 'prov' ? '&prov' : ''); $('m-pappa').classList.toggle('on', mode === 'pappa'); $('m-prov').classList.toggle('on', mode === 'prov'); document.body.classList.toggle('prov', mode === 'prov'); $('conn').textContent = connected || lnUpp() ? 'Ansluten' : 'Inte ansluten';
+    var gam = !!fresh && dad.state === 'ready' && lnUpp() && Date.now() > bjoAt && (function () { var q = pappa9(); return !(q && q.l && Date.now() - q.at < 60000); })(); if (!gam) render.g0 = 0; else if (!render.g0) render.g0 = Date.now(); $('nyare').hidden = !(gam && Date.now() - render.g0 > 22000);
+    $('gast').href = './?tomte' + (mode === 'prov' ? '&prov' : ''); $('m-pappa').classList.toggle('on', mode === 'pappa'); $('m-prov').classList.toggle('on', mode === 'prov'); document.body.classList.toggle('prov', mode === 'prov'); $('conn').textContent = (connected || lnUpp() ? 'Ansluten' : 'Inte ansluten') + '. Direktlinjen: ' + (LN ? LN.up : 0) + ' av 3.';
   }
   function telefoner() { return Object.keys(tels).filter(function (i) { return Date.now() - tels[i].at < 100000; }).sort(function (a, b) { return tels[b].t0 - tels[a].t0; }); }
-  function byt(m) { if (mode === m) return; mode = m; set('jk.lage', m); dad = nu(); folk = {}; again = {}; seen = {}; since = sek() - 5; autoPings = 0; connected = false; feedback(m === 'prov' ? 'Provläge. Inget du trycker här syns hos pappa.' : 'Nu styr du pappas app.', false); render(); connect(); history(); linje(); }
+  function byt(m) { if (mode === m) return; mode = m; set('jk.lage', m); dad = nu(); folk = {}; PL9 = {}; area = ''; $('vart').hidden = true; again = {}; seen = {}; since = sek() - 5; autoPings = 0; connected = false; feedback(m === 'prov' ? 'Provläge. Inget du trycker här syns hos pappa.' : 'Nu styr du pappas app.', false); render(); connect(); history(); linje(); }
   $('m-pappa').addEventListener('click', function () { byt('pappa'); }); $('m-prov').addEventListener('click', function () { byt('prov'); });
   setInterval(render, 1000);
   setInterval(function () { if (document.hidden || autoPings > 60) return; if (!dad.state || Date.now() - dad.at > 55000) { autoPings++; ping(false); } }, 30000);

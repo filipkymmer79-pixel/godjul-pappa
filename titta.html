@@ -266,6 +266,51 @@ body.film:before,body.film:after{height:9.5vh}
 .hj button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(122,21,21,.35);background:#fffaf0;color:#7a1515;font:700 14px/1 Manrope,sans-serif;transition:background .2s,color .2s}
 .hj button.skickad{background:#2f6b3c;color:#fff;border-color:#2f6b3c}
 .lf8 .btn{width:100%}
+/* ---------------------------------------------------------------- settings, the moderator, a knock on the door */
+#instBtn{left:calc(var(--sl) + 156px);bottom:calc(var(--sb) + 246px)}
+#modBtn{left:calc(var(--sl) + 20px);bottom:calc(var(--sb) + 314px);border-color:rgba(242,196,109,.7)}
+#tillBtn{left:calc(var(--sl) + 88px);bottom:calc(var(--sb) + 314px)}
+body.gast[data-state=ready] #modBtn,body.gast[data-state=ready] #tillBtn{opacity:1;visibility:visible}
+.lb b.s{font-size:9.5px}
+#inst{display:grid;place-items:end center;padding:16px 14px calc(var(--sb) + 16px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s linear .25s;z-index:23}
+#inst.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s}
+#inst .ip9{width:min(430px,100%);max-height:58dvh;overflow:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:18px 18px 16px;border-radius:24px;background:rgba(13,16,32,.94);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5);pointer-events:auto}
+.ip9 h3{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px;font:italic 500 27px/1.1 'Bodoni Moda',Georgia,serif;color:var(--gold2)}
+.ip9 h3 .btn{min-height:42px;padding:0 20px;font-size:15px}
+.r9{display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:2px;padding:11px 0 7px;font:700 15px/1.2 Manrope,sans-serif;color:var(--ink)}
+.r9 output{font:700 14px/1 Manrope,sans-serif;color:var(--gold2)}
+.r9 input{grid-column:1/3;-webkit-appearance:none;appearance:none;width:100%;height:34px;margin:0;background:none;touch-action:pan-x;pointer-events:auto}
+.r9 input::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#f2c46d var(--f,50%),rgba(255,255,255,.16) var(--f,50%))}
+.r9 input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;border:0;background:radial-gradient(circle at 38% 32%,#fff4d6,#f2c46d 58%,#c98f35);box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.r9 input::-moz-range-track{height:8px;border-radius:8px;background:rgba(255,255,255,.16)}.r9 input::-moz-range-progress{height:8px;border-radius:8px;background:#f2c46d}.r9 input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#f2c46d}
+#sBild{display:flex;gap:7px;grid-column:1/3;margin-top:8px}
+#sBild button,.sw9{min-height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--ink);font:700 14px/1.1 Manrope,sans-serif;pointer-events:auto}
+#sBild button{flex:1;padding:0 6px}#sBild button.on{background:linear-gradient(180deg,#ffe9b8,#f2c46d 45%,#d99a3c);color:#2a1906;border-color:transparent}
+.sw9{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 14px;margin-top:8px;font-size:15px}
+.sw9:after{content:"";flex:none;width:46px;height:27px;border-radius:27px;background:radial-gradient(circle at 13.5px 50%,#e9e3d6 0 10px,transparent 10.6px),rgba(255,255,255,.18);transition:background .2s}
+.sw9.on:after{background:radial-gradient(circle at 32.5px 50%,#fff 0 10px,transparent 10.6px),#d99a3c}
+.ip9 .tip{margin:12px 2px 0;font:500 13px/1.4 Manrope,sans-serif;color:var(--mute)}
+#sStd{display:block;margin:10px auto 0;min-height:44px;padding:0 18px;border:0;background:none;color:var(--mute);font:700 14px/1 Manrope,sans-serif;pointer-events:auto}
+body.stall .rb,body.stall .lb,body.stall #joy,body.stall #act,body.stall #gyroBtn,body.stall #ihopChip{opacity:0!important;visibility:hidden!important}
+#mod{display:grid;place-items:end center;padding:20px 14px calc(var(--sb) + 16px);background:linear-gradient(180deg,rgba(4,6,13,.05),rgba(4,6,13,.66));opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s linear .25s;z-index:22}
+#mod.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s}
+#mod .sb{width:min(430px,100%);max-height:72dvh;overflow:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:16px;border-radius:24px;background:rgba(16,20,38,.95);border:1px solid var(--line);pointer-events:auto}
+#modG{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#modG p{grid-column:1/3;margin:10px 2px 2px;font:italic 500 21px/1.1 'Bodoni Moda',Georgia,serif;color:var(--gold2)}#modG p:first-child{margin-top:0}
+#modG button{min-height:50px;padding:6px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:var(--ink);font:700 15px/1.15 Manrope,sans-serif;pointer-events:auto}
+#modG button:active{transform:scale(.97)}#modG button.pa{background:linear-gradient(180deg,#ffe9b8,#f2c46d 45%,#d99a3c);color:#2a1906;border-color:transparent}
+#modX{display:block;margin:12px auto 0;min-height:44px;padding:0 22px;border:0;background:none;color:var(--mute);font:700 15px/1 Manrope,sans-serif;pointer-events:auto}
+#knackBtn{position:fixed;left:50%;top:calc(var(--st) + 128px);transform:translate(-50%,-16px) scale(.94);display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);padding:12px 12px 12px 20px;border:1px solid rgba(242,196,109,.7);border-radius:22px;background:rgba(20,13,8,.92);color:#ffe9b8;font:600 15px/1.25 Manrope,sans-serif;text-align:left;box-shadow:0 16px 50px rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:opacity .3s,transform .4s cubic-bezier(.2,1.4,.4,1),visibility 0s linear .4s;z-index:19}
+#knackBtn.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s,transform .4s cubic-bezier(.2,1.4,.4,1);animation:knk 1.1s ease-in-out 3}
+#knackBtn b{display:block;font:700 17px/1.2 Manrope,sans-serif;color:#fff}
+#knackBtn i{flex:none;font:700 15px/44px Manrope,sans-serif;padding:0 18px;border-radius:999px;background:linear-gradient(180deg,#ffe9b8,#f2c46d 45%,#d99a3c);color:#2a1906}
+@keyframes knk{0%,40%,100%{margin-left:0}10%,30%{margin-left:-7px}20%{margin-left:7px}}
+#toast.visk{border-radius:22px;padding:12px 22px 14px;font:600 24px/1.12 Caveat,cursive;color:var(--gold2)}
+#is9{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;z-index:5;background:radial-gradient(ellipse 72% 60% at 50% 48%,rgba(190,225,255,.05) 40%,rgba(196,228,255,.55) 78%,rgba(235,247,255,.93) 100%);box-shadow:inset 0 0 90px 30px rgba(225,242,255,.75)}
+body.fryst #is9{opacity:1}
+#gl{transition:transform .9s cubic-bezier(.5,0,.2,1)}
+body.uppner #gl{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){#knackBtn.on{animation:none}#gl{transition:none}}
 #stank{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5;visibility:hidden}
 #stank.on{visibility:visible}
 #stank i{position:absolute;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:radial-gradient(circle at 42% 38%,rgba(255,255,255,.98) 0 34%,rgba(232,240,252,.93) 52%,rgba(210,224,245,.60) 64%,rgba(210,224,245,0) 72%);animation:smalt 3.6s ease-in both}
