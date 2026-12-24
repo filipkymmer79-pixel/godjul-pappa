@@ -228,6 +228,9 @@ ol li{margin-bottom:6px}
           <li>Bastun står vid sjön. Tryck på skopan för att kasta vatten på stenarna. Tre gånger, sedan ut i vaken. Ju varmare han är, desto längre klarar han.</li>
           <li>Pallen på isen är för pimpel. Ryck när det står NAPP. Först kommer en abborre, sedan en stövel, sedan en jätteabborre, en badanka och en gädda.</li>
           <li>På isen åker han skridskor av sig själv när han går dit.</li>
+          <li>Tipspromenaden är sex skyltar längs stigen i skogen, med 1, X eller 2. På sista frågan är alla svar rätt.</li>
+          <li>Skivspelaren står på bänken vid dörren.</li>
+          <li>Saka gömmer sig i stugan. Först under sängen, sedan under bänken vid dörren och sist i granen. Man ser bara ögonen.</li>
           <li>Piltavlan hänger på bastuns vägg och radion står på stubben vid elden.</li>
           <li>Burkarna står på plankan mellan elden och utedasset. Sex stycken, med snöboll.</li>
           <li>Snölyktan byggs till höger om stigen på gården. Snöängel gör han genom att titta rakt ner i snön, norrsken genom att titta rakt upp.</li>
@@ -298,6 +301,7 @@ ol li{margin-bottom:6px}
     if (t > mem('sedd')) mem('sedd', t); if (st === 'hittad') mem('hittad', t); if (!live) return;
     if (st === 'quiz') { dad.at = Date.now(); feedback('Han fick ' + (parseInt(p[1], 10) || 0) + ' av 7 rätt på Arsenal-quizen!', true); render(); return; }
     if (st === 'vak') { dad.at = Date.now(); feedback('Han höll ut ' + String(p[1] || '0').replace('.', ',') + ' sekunder i isvaken!', true); render(); return; }
+    if (st === 'tips') { dad.at = Date.now(); feedback('Han fick ' + (parseInt(p[1], 10) || 0) + ' av 6 rätt på tipspromenaden!', true); render(); return; }
     if (st === 'fisk') { dad.at = Date.now(); feedback({ abborre: 'Han fick en abborre!', abborre2: 'Han fick en jätteabborre!', gadda: 'Han fick en gädda!', stovel: 'Han fick upp en stövel. Fel sort!', anka: 'Han fiskade upp en badanka!' }[p[1]] || 'Han fick napp!', true); render(); return; }
     if (st === 'gjort') { dad.at = Date.now(); dad.done = (parseInt(p[1], 10) || 0) + ' av ' + (parseInt(p[2], 10) || 0); feedback(p[1] === p[2] ? 'Han har gjort allt som finns!' : 'Han har gjort ' + dad.done + ' saker på listan.'); render(); return; }
     if (st === 'hej') { dad.at = Date.now(); feedback('Från pappa: ' + (['', 'Tack!', 'Haha!', 'Älskar dig', 'Hjälp mig!', 'Ring mig'][parseInt(p[1], 10)] || 'Hej!'), true); try { navigator.vibrate && navigator.vibrate([60, 60, 120]); } catch (e) {} render(); return; }
