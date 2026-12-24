@@ -9,6 +9,8 @@
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function paus(v) { try { if (v === undefined) return sessionStorage.getItem(PAUS); if (v) sessionStorage.setItem(PAUS, v); else sessionStorage.removeItem(PAUS); } catch (e) { return null; } }
   if (J.igang || Date.now() >= END) return; J.igang = 1;
+  /* Pappas mobil vaknar när Filip väcker spelet. Är mobilen inloggad som någon annan säger den bara till att den finns, och vaknar först när Filip har pekat ut just den på Julknappen. */
+  var PAPPA = !!J.test || J.vem === 'a' || J.vem === 'b' || get('julklapp4.pappa') === '1', ID = get('julklapp4.id'); if (!/^[a-z0-9]{4}$/.test(ID || '')) { ID = (Math.random().toString(36).slice(2) + '0000').slice(0, 4); set('julklapp4.id', ID); }
   if (J.on) start(); else lyssna();
 
   /* ---------- spelet är väckt: sidan är tom, och spelet läggs i den */
@@ -38,9 +40,10 @@
   function lyssna() {
     var es = null, forsok = 0, sen = Math.floor(Date.now() / 1000) - 3, sagt = 0, vaken = get(AW) === '1';
     if (vaken) { knapp(); return; }
-    function sag() { if (Date.now() - sagt < 20000) return; sagt = Date.now(); try { fetch(NTFY + '-svar', { method: 'POST', body: 's:sleep:c0:k', keepalive: true }).catch(function () {}); } catch (e) {} }
-    function tolka(txt, tid) { var q = String(txt || '').trim().match(/^([a-z]+)(?:@(\d{9,11}))?$/); return q ? { c: q[1] === 'start' ? 'unlock' : q[1], te: q[2] ? Number(q[2]) : tid || 0 } : null; }
+    function sag() { if (Date.now() - sagt < 20000) return; sagt = Date.now(); try { fetch(NTFY + '-svar', { method: 'POST', body: PAPPA ? 's:sleep:c0:k' : 's:tel:' + (J.vem || 'x') + ':' + ID, keepalive: true }).catch(function () {}); } catch (e) {} }
+    function tolka(txt, tid) { var h = String(txt || '').trim().match(/^hit:([a-z0-9]{4})@(\d{9,11})$/); if (h) return { c: 'hit', id: h[1], te: Number(h[2]) }; var q = String(txt || '').trim().match(/^([a-z]+)(?:@(\d{9,11}))?$/); return q ? { c: q[1] === 'start' ? 'unlock' : q[1], te: q[2] ? Number(q[2]) : tid || 0 } : null; }
     function gor(list) {
+      if (!PAPPA) { list.forEach(function (m) { if (!m || m.c !== 'hit' || m.id !== ID || m.te < FRAN || m.te <= Number(get(TA) || 0)) return; set(TA, String(m.te)); set('julklapp4.pappa', '1'); set(AW, '1'); paus(''); vakna(); }); return; }
       var A = null; list.forEach(function (m) { if (!m || m.te < FRAN || m.te <= Number(get(RK) || 0)) return; if (m.c === 'wake' || m.c === 'unlock' || m.c === 'sleep' || m.c === 'reset') { if (!A || m.te >= A.te) A = m; } });
       if (!A || (A.c !== 'wake' && A.c !== 'unlock')) return; if (A.te <= Number(get(A.c === 'unlock' ? TU : TA) || 0)) return;
       if (A.c === 'wake') set(TA, String(A.te)); set(AW, '1'); paus(''); vakna();
