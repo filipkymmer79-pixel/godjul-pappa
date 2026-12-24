@@ -39,8 +39,8 @@ h1{margin:8px 0 0;font:italic 400 46px/1 "Bodoni Moda",Georgia,serif;color:var(-
 @keyframes pulse{50%{transform:scale(1.35)}}
 .st-sub{margin:8px 0 0 20px;font-size:13.5px;line-height:1.45;color:var(--mute)}
 .pips{display:flex;gap:8px;margin:12px 0 2px 20px}
-.pip{width:12px;height:12px;transform:rotate(45deg);border:1.5px solid rgba(242,196,109,.5);border-radius:2px;transition:all .4s}
-.pip.on{background:var(--gold);border-color:var(--gold2);box-shadow:0 0 10px rgba(255,200,100,.8)}
+.pip{width:13px;height:13px;border:1.5px solid rgba(242,196,109,.5);border-radius:50%;transition:all .4s}
+.pip.on{background:radial-gradient(circle at 34% 28%,#fff6d8,#f6cf6e 34%,#c98a1e 78%,#8f5a10);border-color:var(--gold2);box-shadow:0 0 10px rgba(255,200,100,.8)}
 .chap{display:none;margin:12px 0 0 20px}
 .st-show .chap{display:block}
 .bar{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
@@ -126,7 +126,7 @@ ol li{margin-bottom:6px}
   </div>
   <div class="steg">
     <div class="sn">2</div>
-    <div class="st2"><b>Lås upp kistan</b><p>Vänta tills han har letat klart. Inget händer av sig själv, han går till kistan och öppnar den.</p></div>
+    <div class="st2"><b>Kistan</b><p>Den går upp av sig själv när han har hittat alla fem guldbollarna. Fastnar han kan du låsa upp här. Sedan går han till kistan och öppnar den.</p></div>
   </div>
   <div class="bigwrap">
     <button class="big" id="big" type="button" aria-describedby="fb">
@@ -135,7 +135,7 @@ ol li{margin-bottom:6px}
     </button>
     <button class="ghost warn" id="lockB" type="button" hidden>Lås kistan igen</button>
   </div>
-  <p class="fb" id="fb">Du kan trycka även om han inte har hittat alla kuvert.</p>
+  <p class="fb" id="fb">Tryck bara om han fastnar. Annars öppnas låset när han har alla fem.</p>
 
   <div class="steg">
     <div class="sn">3</div>
@@ -204,20 +204,15 @@ ol li{margin-bottom:6px}
     <details>
       <summary>Facit: här är allt gömt</summary>
       <div class="dbody">
-        <p><b>De fem kuverten</b></p>
+        <p><b>De fem guldbollarna</b></p>
         <ol>
-          <li>På ytterdörren, på insidan.</li>
-          <li>I lådan i nattduksbordet.</li>
-          <li>I besticklådan.</li>
-          <li>I snögubbens mage. Han måste smälta först, och det gör han om pappa kissar på honom.</li>
+          <li>I grytan i köket. Han måste lyfta på locket.</li>
+          <li>Inne i kakan på matbordet. Han måste äta upp den, fem tuggor. Bollen ligger på brädan när kakan är slut. Efter en stund står det en ny kaka där.</li>
+          <li>Bakom en av de åtta böckerna på hyllan ovanför sängen. Det är den femte från vänster. När han drar ut den rullar bollen ut på golvet.</li>
+          <li>I snögubben. Han måste smälta, och det gör han om pappa kissar på honom. Bollen ligger kvar i pölen.</li>
           <li>På utedasset i skogen. Det är upptaget när han knackar, så han får vänta lite.</li>
         </ol>
-        <p><b>De elva guldbollarna</b></p>
-        <ul>
-          <li>Inne: julstrumpan, kudden på sängen, pokalen, grytan med locket.</li>
-          <li>På gården: tomten vid dörren (tryck tre gånger), granen vid grinden (skaka den), en snöboll på taket, en snöboll på snögubbens hatt.</li>
-          <li>I skogen: ät tre korvar, skjut fem raketer, gör tre mål på Kira.</li>
-        </ul>
+        <p class="small">Inget i spelet visar var de ligger, och Kira hjälper inte till längre. Gå in som tomten om du vill ropa kallt och varmt.</p>
         <p><b>Arsenal</b></p>
         <ul>
           <li>Quizen är på svarta tavlan ovanför tv:n. Klarar han fem av sju väntar en salut när han går ut på gården.</li>
@@ -245,7 +240,7 @@ ol li{margin-bottom:6px}
           <li>Tomten flyger förbi månen av sig själv någon gång då och då. Du kan också skicka honom härifrån.</li>
           <li>Klappa Kira två gånger, så kan han be henne sjunga.</li>
         </ul>
-        <p class="small">Har hans telefon ont om minne hoppar spelet över skogen. Då ligger femte kuvertet i fönstret med ljusstaken och det finns åtta guldbollar.</p>
+        <p class="small">Har hans telefon ont om minne hoppar spelet över skogen. Då ligger femte guldbollen i den röda julstrumpan till höger om brasan.</p>
       </div>
     </details>
     <details>
@@ -257,7 +252,7 @@ ol li{margin-bottom:6px}
           <button class="ghost" id="replay" type="button">Spela upp igen</button>
           <button class="ghost warn" id="reset" type="button">Börja om från början</button>
         </div>
-        <p class="small">Hoppa till Uggsen och Spela upp igen fungerar när han redan har öppnat paketet. Innan dess låser de bara upp kistan. Börja om från början nollställer kuverten, låser kistan och söver spelet.</p>
+        <p class="small">Hoppa till Uggsen och Spela upp igen fungerar när han redan har öppnat paketet. Innan dess låser de bara upp kistan. Börja om från början nollställer guldbollarna, låser kistan och söver spelet.</p>
       </div>
     </details>
     <details>
@@ -353,20 +348,20 @@ ol li{margin-bottom:6px}
     }
     else if (dad.state === 'sleep') { cls = 'st-wait'; t = who + (dad.k ? ' har Kira-appen öppen' : ' har öppnat länken'); s = vaken ? 'Spelet vaknar nu…' : dad.k ? 'Han ser Kira som vanligt. Tryck Väck spelet när du vill.' : 'Tryck Väck spelet, så börjar det hos honom.'; }
     else if (dad.state === 'locked') { cls = 'st-wait'; t = who + ' ser startsidan'; s = 'Han har inte gått in i skogen än.'; }
-    else if (dad.state === 'ready' && dad.open) { cls = 'st-go'; t = 'Kistan är olåst'; s = 'Nu ska ' + (mode === 'prov' ? 'du' : 'han') + ' gå fram till kistan vid granen och öppna den.'; }
+    else if (dad.state === 'ready' && dad.open) { cls = 'st-go'; t = dad.clues >= 5 ? who + ' har alla fem!' : 'Kistan är olåst'; s = (dad.clues >= 5 ? 'Kistan gick upp. ' : '') + 'Nu ska ' + (mode === 'prov' ? 'du' : 'han') + ' gå fram till kistan vid granen och öppna den.'; }
     else if (dad.state === 'ready' && dad.gift) { cls = 'st-go'; t = who + ' står vid kistan!'; s = 'Lås upp nu.'; }
-    else if (dad.state === 'ready') { cls = dad.clues >= 5 ? 'st-go' : 'st-wait'; t = dad.clues >= 5 ? who + ' har hittat alla kuvert!' : who + ' letar kuvert'; s = dad.clues >= 5 ? 'Lås upp kistan nu.' : dad.clues + ' av 5 hittade. Vänta med att låsa upp tills han är klar.'; }
+    else if (dad.state === 'ready') { cls = dad.clues >= 5 ? 'st-go' : 'st-wait'; t = dad.clues >= 5 ? who + ' har alla guldbollar!' : who + ' letar guldbollar'; s = dad.clues >= 5 ? 'Kistan är låst av dig. Lås upp den nu.' : dad.clues + ' av 5 hittade. Kistan går upp av sig själv när ' + (mode === 'prov' ? 'du' : 'han') + ' har alla.'; }
     else if (dad.state === 'tap') { cls = 'st-wait'; t = 'Väntar på att han trycker Öppna'; }
     else if (dad.state === 'show') { cls = 'st-show'; t = 'Showen pågår'; }
     else if (dad.state === 'done') { cls = 'st-wait'; t = 'Paketet är öppnat'; s = 'Nu ska han leta efter skorna med kameran.'; }
     else t = who + ' är inne i appen';
-    var vilka = mode === 'pappa' ? Object.keys(folk).filter(function (w) { return Date.now() - folk[w].at < 100000; }) : []; $('folk').style.display = vilka.length ? '' : 'none'; $('folk').textContent = vilka.length ? 'Inne just nu: ' + vilka.map(function (w) { var F = folk[w]; return ({ a: 'Pappa', b: 'Pappa', f: 'Filip', m: 'Mamma', h: 'Hundvakten', v: 'Veterinären' }[w] || 'Någon på länken') + ' ' + ({ locked: '(startsidan)', ready: '(letar kuvert, ' + (F.c || 0) + ' av 5)', show: '(öppnar kistan)', done: '(har öppnat paketet)', tap: '(vid kistan)', sleep: '(har Kira öppen)' }[F.st] || ''); }).join(', ') + '.' : '';
+    var vilka = mode === 'pappa' ? Object.keys(folk).filter(function (w) { return Date.now() - folk[w].at < 100000; }) : []; $('folk').style.display = vilka.length ? '' : 'none'; $('folk').textContent = vilka.length ? 'Inne just nu: ' + vilka.map(function (w) { var F = folk[w]; return ({ a: 'Pappa', b: 'Pappa', f: 'Filip', m: 'Mamma', h: 'Hundvakten', v: 'Veterinären' }[w] || 'Någon på länken') + ' ' + ({ locked: '(startsidan)', ready: '(' + (F.c || 0) + ' av 5 guldbollar)', show: '(öppnar kistan)', done: '(har öppnat paketet)', tap: '(vid kistan)', sleep: '(har Kira öppen)' }[F.st] || ''); }).join(', ') + '.' : '';
     $('inTill').style.display = mode === 'pappa' && fresh && (dad.state === 'ready' || dad.state === 'done') ? '' : 'none';
     box.className = 'status ' + cls; $('stTxt').textContent = t; $('stSub').textContent = s;
     var pips = document.querySelectorAll('.pip'); for (var i = 0; i < pips.length; i++) pips[i].classList.toggle('on', i < dad.clues); $('pips').style.display = (dad.state === 'ready' || dad.state === 'locked') && fresh ? 'flex' : 'none';
     if (cls === 'st-show') { var st = showTime(), name = CH[0][1]; for (var q = 0; q < CH.length; q++) if (st >= CH[q][0]) name = CH[q][1]; $('chapT').textContent = name; $('barI').style.width = Math.max(0, Math.min(100, (st + TM.count) / (TM.done + TM.count) * 100)).toFixed(1) + '%'; }
     var tidig = mode === 'pappa' && sek() < FRAN; $('wakeB').disabled = tidig; $('wakeB').textContent = tidig ? 'Går från midnatt till julafton' : vaken ? 'Väckt ' + kl(vaken) : 'Väck spelet'; $('wakeB').classList.toggle('klar', !!vaken); $('sleepB').hidden = !vaken;
-    $('big').disabled = tidig; $('bigT').innerHTML = olast ? 'Kistan är<br>olåst' : 'Lås upp<br>kistan'; $('big').classList.toggle('klar', !!olast); $('lockB').hidden = !olast; $('big').classList.toggle('go', !olast && !!fresh && dad.state === 'ready' && (dad.gift || dad.clues >= 5));
+    var uppe = olast || (fresh && dad.open); $('big').disabled = tidig; $('bigT').innerHTML = uppe ? 'Kistan är<br>olåst' : 'Lås upp<br>kistan'; $('big').classList.toggle('klar', !!uppe); $('lockB').hidden = !uppe; $('big').classList.toggle('go', !uppe && !!fresh && dad.state === 'ready' && (dad.gift || dad.clues >= 5));
     $('gast').href = './?tomte' + (mode === 'prov' ? '&prov' : ''); $('m-pappa').classList.toggle('on', mode === 'pappa'); $('m-prov').classList.toggle('on', mode === 'prov'); document.body.classList.toggle('prov', mode === 'prov'); $('conn').textContent = connected || lnUpp() ? 'Ansluten' : 'Inte ansluten';
   }
   function telefoner() { return Object.keys(tels).filter(function (i) { return Date.now() - tels[i].at < 100000; }).sort(function (a, b) { return tels[b].t0 - tels[a].t0; }); }
