@@ -115,6 +115,8 @@ ol li{margin-bottom:6px}
     <div class="st-sub" id="stSub"></div>
     <div class="pips" id="pips"><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></div>
     <div class="chap"><div class="bar"><i id="barI"></i></div><b id="chapT"></b></div>
+    <div class="st-sub" id="folk" style="display:none;margin-top:10px"></div>
+    <a class="ghost gul" id="inTill" href="./?tomte" target="_blank" rel="noopener" style="display:none;margin-top:14px;text-align:center">Gå in i spelet till pappa</a>
   </div>
 
   <div class="steg">
@@ -284,6 +286,7 @@ ol li{margin-bottom:6px}
   function TOPIC() { return TOPIC0 + (mode === 'prov' ? '-prov' : ''); }
   function K(n) { return 'jk.' + mode + '.' + n; }
   function mem(n, v) { if (v === undefined) return Number(get(K(n)) || 0); set(K(n), v || null); }
+  var folk = {};   // alla som har spelet öppet just nu
   var tels = {};   // telefoner som ännu har kvar den förra varianten av dörren i Kira-appen: de väcks en och en
   var es = null, since = sek() - 5, seen = {}, tries = 0, connected = false, timer = 0, lastPing = 0, autoPings = 0, again = {};
   var dad = nu(); function nu() { return { state: null, clues: 0, gift: false, open: false, showT: null, showAt: 0, at: 0 }; }
@@ -304,7 +307,9 @@ ol li{margin-bottom:6px}
   /* har hans app hört av sig de senaste tolv timmarna? */
   function history() { fetch('https://ntfy.sh/' + TOPIC() + '-svar/json?poll=1&since=12h').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { String(t || '').split('\n').forEach(function (l) { var m; try { m = JSON.parse(l); } catch (e) { return; } if (m && (!m.event || m.event === 'message')) take(String(m.message || ''), m.time || 0, false); }); render(); }).catch(function () {}); }
   function take(msg, t, live) {
-    if (msg.indexOf('s:') !== 0) return; var p = msg.slice(2).split(':'), st = p[0], k = p.indexOf('k') > 0; if (st === 'tel') { if (live && mode === 'pappa' && /^[a-z0-9]{4}$/.test(p[2] || '')) { tels[p[2]] = { v: p[1], at: Date.now(), t0: tels[p[2]] ? tels[p[2]].t0 : t }; if (mem('vaken')) om('hit:' + p[2], mem('vaken')); render(); } return; } if (live) dad.k = k;
+    if (msg.indexOf('s:') !== 0) return; var vem = '', p = msg.slice(2).split(':').filter(function (x, i) { if (i && /^w[abfmhv]$/.test(x)) { vem = x.charAt(1); return false; } return true; }), st = p[0], k = p.indexOf('k') > 0;
+    if (live && mode === 'pappa' && st !== 'tel') { var F = folk[vem || '?'] || (folk[vem || '?'] = {}); F.at = Date.now(); if (/^(locked|ready|show|done|tap|sleep)$/.test(st)) F.st = st; if (p[1] && p[1].charAt(0) === 'c') F.c = parseInt(p[1].slice(1), 10) || 0; }
+    if (/[fmhv]/.test(vem)) { if (live) render(); return; }      // någon annan än pappa: syns i listan men styr inte statusen if (st === 'tel') { if (live && mode === 'pappa' && /^[a-z0-9]{4}$/.test(p[2] || '')) { tels[p[2]] = { v: p[1], at: Date.now(), t0: tels[p[2]] ? tels[p[2]].t0 : t }; if (mem('vaken')) om('hit:' + p[2], mem('vaken')); render(); } return; } if (live) dad.k = k;
     if (t > mem('sedd')) mem('sedd', t); if (st === 'hittad') mem('hittad', t); if (!live) return;
     if (st === 'quiz') { dad.at = Date.now(); feedback('Han fick ' + (parseInt(p[1], 10) || 0) + ' av 7 rätt på Arsenal-quizen!', true); render(); return; }
     if (st === 'vak') { dad.at = Date.now(); feedback('Han höll ut ' + String(p[1] || '0').replace('.', ',') + ' sekunder i isvaken!', true); render(); return; }
@@ -342,6 +347,8 @@ ol li{margin-bottom:6px}
     else if (dad.state === 'show') { cls = 'st-show'; t = 'Showen pågår'; }
     else if (dad.state === 'done') { cls = 'st-wait'; t = 'Paketet är öppnat'; s = 'Nu ska han leta efter skorna med kameran.'; }
     else t = who + ' är inne i appen';
+    var vilka = mode === 'pappa' ? Object.keys(folk).filter(function (w) { return Date.now() - folk[w].at < 100000; }) : []; $('folk').style.display = vilka.length ? '' : 'none'; $('folk').textContent = vilka.length ? 'Inne just nu: ' + vilka.map(function (w) { var F = folk[w]; return ({ a: 'Pappa', b: 'Pappa', f: 'Filip', m: 'Mamma', h: 'Hundvakten', v: 'Veterinären' }[w] || 'Någon på länken') + ' ' + ({ locked: '(startsidan)', ready: '(letar kuvert, ' + (F.c || 0) + ' av 5)', show: '(öppnar kistan)', done: '(har öppnat paketet)', tap: '(vid kistan)', sleep: '(har Kira öppen)' }[F.st] || ''); }).join(', ') + '.' : '';
+    $('inTill').style.display = mode === 'pappa' && fresh && (dad.state === 'ready' || dad.state === 'done') ? '' : 'none';
     box.className = 'status ' + cls; $('stTxt').textContent = t; $('stSub').textContent = s;
     var pips = document.querySelectorAll('.pip'); for (var i = 0; i < pips.length; i++) pips[i].classList.toggle('on', i < dad.clues); $('pips').style.display = (dad.state === 'ready' || dad.state === 'locked') && fresh ? 'flex' : 'none';
     if (cls === 'st-show') { var st = showTime(), name = CH[0][1]; for (var q = 0; q < CH.length; q++) if (st >= CH[q][0]) name = CH[q][1]; $('chapT').textContent = name; $('barI').style.width = Math.max(0, Math.min(100, (st + TM.count) / (TM.done + TM.count) * 100)).toFixed(1) + '%'; }
@@ -350,7 +357,7 @@ ol li{margin-bottom:6px}
     $('gast').href = './?tomte' + (mode === 'prov' ? '&prov' : ''); $('m-pappa').classList.toggle('on', mode === 'pappa'); $('m-prov').classList.toggle('on', mode === 'prov'); document.body.classList.toggle('prov', mode === 'prov'); $('conn').textContent = connected ? 'Ansluten' : 'Inte ansluten';
   }
   function telefoner() { return Object.keys(tels).filter(function (i) { return Date.now() - tels[i].at < 100000; }).sort(function (a, b) { return tels[b].t0 - tels[a].t0; }); }
-  function byt(m) { if (mode === m) return; mode = m; set('jk.lage', m); dad = nu(); again = {}; seen = {}; since = sek() - 5; autoPings = 0; connected = false; feedback(m === 'prov' ? 'Provläge. Inget du trycker här syns hos pappa.' : 'Nu styr du pappas app.', false); render(); connect(); history(); }
+  function byt(m) { if (mode === m) return; mode = m; set('jk.lage', m); dad = nu(); folk = {}; again = {}; seen = {}; since = sek() - 5; autoPings = 0; connected = false; feedback(m === 'prov' ? 'Provläge. Inget du trycker här syns hos pappa.' : 'Nu styr du pappas app.', false); render(); connect(); history(); }
   $('m-pappa').addEventListener('click', function () { byt('pappa'); }); $('m-prov').addEventListener('click', function () { byt('prov'); });
   setInterval(render, 1000);
   setInterval(function () { if (document.hidden || autoPings > 60) return; if (!dad.state || Date.now() - dad.at > 55000) { autoPings++; ping(false); } }, 30000);

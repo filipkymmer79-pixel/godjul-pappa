@@ -42,7 +42,7 @@
       var redan = null; try { redan = sessionStorage.getItem('julklapp4.auto'); sessionStorage.setItem('julklapp4.auto', '1'); } catch (e) {} set(AW, '1');
       if (!redan && get(AW) === '1') { if (document.body) setTimeout(vakna, 300); else document.addEventListener('DOMContentLoaded', function () { setTimeout(vakna, 300); }); return; }
     }
-    function sag() { if (Date.now() - sagt < 20000) return; sagt = Date.now(); try { fetch(NTFY + '-svar', { method: 'POST', body: 's:sleep:c0:k', keepalive: true }).catch(function () {}); } catch (e) {} }
+    function sag() { if (Date.now() - sagt < 20000) return; sagt = Date.now(); try { fetch(NTFY + '-svar', { method: 'POST', body: 's:sleep:c0:k' + (/^[abfmhv]$/.test(J.vem || '') ? ':w' + J.vem : ''), keepalive: true }).catch(function () {}); } catch (e) {} }
     function tolka(txt, tid) { var q = String(txt || '').trim().match(/^([a-z]+)(?:@(\d{9,11}))?$/); return q ? { c: q[1] === 'start' ? 'unlock' : q[1], te: q[2] ? Number(q[2]) : tid || 0 } : null; }
     function gor(list) {
       var A = null; list.forEach(function (m) { if (!m || m.te < FRAN || m.te <= Number(get(RK) || 0)) return; if (m.c === 'wake' || m.c === 'unlock' || m.c === 'sleep' || m.c === 'reset') { if (!A || m.te >= A.te) A = m; } });
