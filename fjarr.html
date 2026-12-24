@@ -272,6 +272,10 @@ ol li{margin-bottom:6px}
   <p class="conn" id="conn"></p>
 </main>
 <script>
+(()=>{var g=typeof window<"u"&&window.__LIVEHOSTS||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://mqtt.eclipseprojects.io:443/mqtt"];var f=new TextEncoder,v=new TextDecoder,w=n=>[...new Uint8Array(n)].map(t=>(t<16?"0":"")+t.toString(16)).join(""),m=n=>w(crypto.getRandomValues(new Uint8Array(n||6))),r=(...n)=>{let t=n.reduce((s,o)=>s+o.length,0),e=new Uint8Array(t),i=0;return n.forEach(s=>{e.set(s,i),i+=s.length}),e},d=n=>{let t=f.encode(n);return r(new Uint8Array([t.length>>8,t.length&255]),t)},u=(n,t)=>{let e=[],i=t.length;do{let s=i%128;i=Math.floor(i/128),i>0&&(s|=128),e.push(s)}while(i>0);return r(new Uint8Array([n,...e]),t)},y=class{constructor(t,e,i){this.url=t,this.topic=e,this.on=i,this.ok=!1,this.dead=!1,this.n=0,this.open()}open(){if(this.dead)return;let t;try{t=new WebSocket(this.url,["mqtt"])}catch{this.again();return}t.binaryType="arraybuffer",this.ws=t,this.buf=new Uint8Array(0),t.onopen=()=>t.send(u(16,r(d("MQTT"),new Uint8Array([4,2,0,50]),d("jk"+m(8))))),t.onmessage=e=>{try{this.feed(new Uint8Array(e.data))}catch(i){console.warn("post",i)}},t.onclose=()=>{if(this.ws!==t)return;let e=this.ok;this.ok=!1,clearInterval(this.ka),e&&this.on(null,this),this.again()},t.onerror=()=>{}}again(){this.dead||(this.n++,clearTimeout(this.tm),this.tm=setTimeout(()=>this.open(),Math.min(12e3,700*this.n)))}feed(t){let e=this.buf.length?r(this.buf,t):t;for(;!(e.length<2);){let i=1,s=1,o=0,a;do{if(i>=e.length){this.buf=e;return}a=e[i++],o+=(a&127)*s,s*=128}while(a&128);if(e.length<i+o)break;let c=e[0]>>4,h=e.subarray(i,i+o);if(e=e.subarray(i+o),c===2){if(h[1]){this.ws.close();return}this.ws.send(u(130,r(new Uint8Array([0,1]),d(this.topic),new Uint8Array([0])))),clearInterval(this.ka),this.ka=setInterval(()=>{try{this.ws.send(new Uint8Array([192,0]))}catch{}},25e3)}else if(c===9)this.ok=!0,this.n=0,this.on("ok",this);else if(c===3){let l=h[0]<<8|h[1];this.on(h.slice(2+l),this)}}this.buf=e.slice()}send(t,e,i){return!this.ok||this.ws.readyState!==1||this.ws.bufferedAmount>3e5?!1:(this.ws.send(u(i?49:48,r(d(t),e))),!0)}close(){this.dead=!0,clearTimeout(this.tm),clearInterval(this.ka);try{this.ws.close()}catch{}}},p=class{constructor(t,e,i){this.side=e,this.on=i,this.L=[],this.seen=[],this.ready=this.start(t)}async start(t){let e=async i=>crypto.subtle.digest("SHA-256",f.encode(i));this.key=await crypto.subtle.importKey("raw",await e(t+":nyckel"),"AES-GCM",!1,["encrypt","decrypt"]),this.base="jk/"+w(await e(t+":rum")).slice(0,28)+"/",!this.dead&&(this.L=g.map(i=>new y(i,this.base+this.side,(s,o)=>{if(s==="ok"||s===null){this.on(s==="ok"?"up":"down",null,o);return}this.open(s,o)})))}get up(){return this.L.filter(t=>t.ok).length}async open(t,e){try{let i=w(t.subarray(0,8));if(this.seen.indexOf(i)>=0)return;this.seen.push(i),this.seen.length>300&&this.seen.splice(0,100);let s=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:t.subarray(0,12)},this.key,t.subarray(12)));s[0]===1?this.on("msg",JSON.parse(v.decode(s.subarray(1))),e):s[0]===2&&this.on("pic",s.slice(1),e)}catch{}}async send(t,e,i,s){let o=crypto.getRandomValues(new Uint8Array(12)),a=e instanceof Uint8Array?r(new Uint8Array([2]),e):r(new Uint8Array([1]),f.encode(JSON.stringify(e))),c=r(o,new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:o},this.key,a))),h=!1;return(i&&i.ok?[i]:this.L).forEach(l=>{l.send(this.base+t,c,s)&&(h=!0)}),h}close(){this.dead=!0,this.L.forEach(t=>t.close())}};window.__LINJE=(n,t)=>window.crypto&&crypto.subtle&&window.WebSocket?new p("cZJI6LklOIn7DkXUKdLdBxpQ:styr:"+n,"f",t):null;})();
+
+</script>
+<script>
 'use strict';
 (function () {
   var TOPIC0 = 'julklapp-fk26-7q3mzw9h', FRAN = 1798064100, KIRA = 'https://filipkymmer79-pixel.github.io/GymSchema/kira/?jul=1';
@@ -291,10 +295,19 @@ ol li{margin-bottom:6px}
   var es = null, since = sek() - 5, seen = {}, tries = 0, connected = false, timer = 0, lastPing = 0, autoPings = 0, again = {};
   var dad = nu(); function nu() { return { state: null, clues: 0, gift: false, open: false, showT: null, showAt: 0, at: 0 }; }
 
-  function send(m, delay) { return fetch('https://ntfy.sh/' + TOPIC() + (delay ? '?delay=' + delay : ''), { method: 'POST', body: m }).then(function (r) { if (!r.ok) throw new Error(r.status); return true; }); }
+  /* två linjer till spelet: brevlådan (ntfy, som sparar men bara tar emot ett visst antal brev per dygn) och direktlinjen (tre öppna tjänster samtidigt) */
+  var LN = null, lnAt = 0, ntPing = 0;
+  function lnUpp() { return !!(LN && LN.up > 0); }
+  function linje() { if (LN) { try { LN.close(); } catch (e) {} LN = null; } if (!window.__LINJE) return; try { LN = window.__LINJE(TOPIC(), function (k, m) { if (k === 'up') { render(); LN && LN.send('p', { c: 'ping' }); } else if (k === 'msg' && m && typeof m.m === 'string') { lnAt = Date.now(); take(m.m, sek(), true); } }); } catch (e) { LN = null; } }
+  function brev(m, delay) { return fetch('https://ntfy.sh/' + TOPIC() + (delay ? '?delay=' + delay : ''), { method: 'POST', body: m }).then(function (r) { if (!r.ok) throw new Error(r.status); return true; }); }
+  function send(m, delay) {
+    if (delay) return brev(m, delay); var viktig = /@\d{9,11}$/.test(m), a = lnUpp() ? LN.send('p', { c: m }, null, /^(wake|unlock|sleep|lock|reset)@/.test(m)) : Promise.resolve(false);
+    if (!viktig && lnUpp() && Date.now() - lnAt < 90000) return a.then(function (ok) { return ok || brev(m); });
+    return Promise.all([a.catch(function () { return false; }), brev(m).catch(function () { return false; })]).then(function (r) { if (r[0] || r[1]) return true; throw new Error('ingen linje'); });
+  }
   /* det som måste komma fram: skickas nu, och igen senare så att det ligger kvar tills pappa öppnar appen */
   function state(cmd, te) { var m = cmd + '@' + te; if (mode === 'pappa') ['10h', '20h', '30h'].forEach(function (d, i) { setTimeout(function () { send(m, d).catch(function () {}); }, 900 + i * 700); }); var c = get('jk.cam'); if (c && (cmd === 'wake' || cmd === 'unlock')) { setTimeout(function () { send('cam:' + c + '@' + te).catch(function () {}); }, 400); if (mode === 'pappa') setTimeout(function () { send('cam:' + c + '@' + te, '10h').catch(function () {}); }, 3400); } return send(m); }
-  function ping(force) { var now = Date.now(); if (!force && now - lastPing < 15000) return; lastPing = now; send('ping').catch(function () {}); }
+  function ping(force) { var now = Date.now(); if (!force && now - lastPing < 15000) return; lastPing = now; if (lnUpp()) { LN.send('p', { c: 'ping' }); if (now - ntPing < 300000) return; } ntPing = now; brev('ping').catch(function () {}); }
   function connect() {
     try { if (es) es.close(); } catch (e) {}
     try { es = new EventSource('https://ntfy.sh/' + TOPIC() + '-svar/sse?since=' + since); } catch (e) { return retry(); }
@@ -330,7 +343,7 @@ ol li{margin-bottom:6px}
   function showTime() { return dad.showT == null ? null : dad.showT + (Date.now() - dad.showAt) / 1000; }
   function render() {
     var box = $('status'), cls = 'st-off', t, s = '', who = mode === 'prov' ? 'Din provmobil' : 'Pappa', fresh = dad.state && Date.now() - dad.at < 80000, showing = dad.state === 'show' && showTime() < TM.done + 2, vaken = mem('vaken'), olast = mem('olast'), sedd = mem('sedd');
-    if (!connected) { t = 'Ansluter…'; s = 'Kolla att du har nät.'; }
+    if (!connected && !lnUpp()) { t = 'Ansluter…'; s = 'Kolla att du har nät.'; }
     else if (mem('hittad') && !showing) { cls = 'st-go'; t = 'Pappa har hittat skorna!'; s = 'Han tryckte på Jag hittade dem ' + kl(mem('hittad')) + '.'; }
     else if (!fresh && !showing) {
       if (mode === 'prov') { t = 'Provspelet är inte öppet'; s = 'Tryck på Öppna provspelet längre ner.'; }
@@ -354,14 +367,14 @@ ol li{margin-bottom:6px}
     if (cls === 'st-show') { var st = showTime(), name = CH[0][1]; for (var q = 0; q < CH.length; q++) if (st >= CH[q][0]) name = CH[q][1]; $('chapT').textContent = name; $('barI').style.width = Math.max(0, Math.min(100, (st + TM.count) / (TM.done + TM.count) * 100)).toFixed(1) + '%'; }
     var tidig = mode === 'pappa' && sek() < FRAN; $('wakeB').disabled = tidig; $('wakeB').textContent = tidig ? 'Går från midnatt till julafton' : vaken ? 'Väckt ' + kl(vaken) : 'Väck spelet'; $('wakeB').classList.toggle('klar', !!vaken); $('sleepB').hidden = !vaken;
     $('big').disabled = tidig; $('bigT').innerHTML = olast ? 'Kistan är<br>olåst' : 'Lås upp<br>kistan'; $('big').classList.toggle('klar', !!olast); $('lockB').hidden = !olast; $('big').classList.toggle('go', !olast && !!fresh && dad.state === 'ready' && (dad.gift || dad.clues >= 5));
-    $('gast').href = './?tomte' + (mode === 'prov' ? '&prov' : ''); $('m-pappa').classList.toggle('on', mode === 'pappa'); $('m-prov').classList.toggle('on', mode === 'prov'); document.body.classList.toggle('prov', mode === 'prov'); $('conn').textContent = connected ? 'Ansluten' : 'Inte ansluten';
+    $('gast').href = './?tomte' + (mode === 'prov' ? '&prov' : ''); $('m-pappa').classList.toggle('on', mode === 'pappa'); $('m-prov').classList.toggle('on', mode === 'prov'); document.body.classList.toggle('prov', mode === 'prov'); $('conn').textContent = connected || lnUpp() ? 'Ansluten' : 'Inte ansluten';
   }
   function telefoner() { return Object.keys(tels).filter(function (i) { return Date.now() - tels[i].at < 100000; }).sort(function (a, b) { return tels[b].t0 - tels[a].t0; }); }
-  function byt(m) { if (mode === m) return; mode = m; set('jk.lage', m); dad = nu(); folk = {}; again = {}; seen = {}; since = sek() - 5; autoPings = 0; connected = false; feedback(m === 'prov' ? 'Provläge. Inget du trycker här syns hos pappa.' : 'Nu styr du pappas app.', false); render(); connect(); history(); }
+  function byt(m) { if (mode === m) return; mode = m; set('jk.lage', m); dad = nu(); folk = {}; again = {}; seen = {}; since = sek() - 5; autoPings = 0; connected = false; feedback(m === 'prov' ? 'Provläge. Inget du trycker här syns hos pappa.' : 'Nu styr du pappas app.', false); render(); connect(); history(); linje(); }
   $('m-pappa').addEventListener('click', function () { byt('pappa'); }); $('m-prov').addEventListener('click', function () { byt('prov'); });
   setInterval(render, 1000);
   setInterval(function () { if (document.hidden || autoPings > 60) return; if (!dad.state || Date.now() - dad.at > 55000) { autoPings++; ping(false); } }, 30000);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) { autoPings = 0; connect(); history(); } });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { autoPings = 0; connect(); history(); if (!lnUpp()) linje(); } });
 
   function tryck(cmd, namn, efter) { if (navigator.vibrate) navigator.vibrate(40); var te = sek(); feedback('Skickar…', true); return state(cmd, te).then(function () { mem(namn, cmd === 'sleep' || cmd === 'lock' ? 0 : te); if (cmd === 'wake') telefoner().forEach(function (i) { om('hit:' + i, te); }); feedback(efter, true); render(); setTimeout(function () { ping(true); }, 2500); }).catch(function () { feedback('Kunde inte skicka. Kolla nätet och tryck igen.', true); }); }
   $('wakeB').addEventListener('click', function () { if (mem('vaken')) { om('wake', mem('vaken')); feedback('Spelet är redan väckt. Han hamnar i stugan när han öppnar Kira-appen.', true); return; } tryck('wake', 'vaken', mode === 'prov' ? 'Väckt. Öppna provspelet, så hamnar du i stugan.' : 'Väckt! Nästa gång han öppnar Kira-appen hamnar han i stugan.'); });
@@ -388,7 +401,7 @@ ol li{margin-bottom:6px}
     function bort() { if (document.hidden) gone = true; } document.addEventListener('visibilitychange', bort); try { location.href = u; } catch (e) {}
     setTimeout(function () { document.removeEventListener('visibilitychange', bort); if (gone || document.hidden) { set('jk.cam', u); send('cam:' + u + '@' + Math.max(sek(), FRAN + 1)).catch(function () {}); $('camN').textContent = 'Klart, den funkade'; } else $('camN').textContent = si === SCH.length - 1 ? 'Ingen genväg fanns. Börja om' : 'Inget hände. Testa nästa'; camT(); }, 2200);
   });
-  camT(); connect(); history(); render();
+  camT(); connect(); history(); linje(); render();
 })();
 
 </script>
