@@ -229,6 +229,18 @@ body.dyk #hud,body.dyk #joy,body.dyk .rb,body.dyk #gyroBtn,body.dyk #gold,body.d
 body:before,body:after{content:"";position:fixed;left:0;right:0;height:0;background:#000;z-index:14;pointer-events:none;transition:height .9s cubic-bezier(.4,0,.2,1)}
 body:before{top:0}body:after{bottom:0}
 body.film:before,body.film:after{height:9.5vh}
+#framk{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(var(--st) + 16px) 20px calc(var(--sb) + 20px);background:rgba(5,7,14,.72);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s linear .3s;z-index:28}
+#framk.on{opacity:1;visibility:visible;transition:opacity .3s}
+#framk .fw{width:min(260px,70vw);text-align:center;font:700 16px/1.3 Manrope,sans-serif;color:var(--ink)}
+#framk .fw i{display:block;height:5px;margin-top:14px;border-radius:9px;background:rgba(255,230,174,.22);overflow:hidden}
+#framk .fw i b{display:block;height:100%;border-radius:9px;background:var(--gold2);transform:scaleX(0);transform-origin:0 50%;transition:transform .12s linear}
+#framk img,#framk .fk{display:none}
+#framk.klar{background:rgba(5,7,14,.9)}
+#framk.klar .fw{display:none}
+#framk.klar img{display:block;min-height:0;max-width:100%;max-height:calc(100% - 76px);object-fit:contain;box-shadow:0 24px 70px rgba(0,0,0,.6);-webkit-touch-callout:default}
+#framk.klar .fk{display:flex;gap:10px}
+#framk .btn{min-height:50px;padding:0 22px;font-size:16px}
+#framk .btn:not(.gold){border:1px solid rgba(255,230,174,.42);color:var(--ink)}
 #blixt{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:30}
 #blixt.on{animation:blixt .5s ease-out}
 @keyframes blixt{0%{opacity:.95}100%{opacity:0}}
@@ -328,6 +340,19 @@ body.fryst #is9{opacity:1}
 #gl{transition:transform .9s cubic-bezier(.5,0,.2,1)}
 body.uppner #gl{transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){#knackBtn.on{animation:none}#gl{transition:none}}
+#gomP{position:fixed;left:50%;top:calc(var(--st) + 62px);transform:translate(-50%,-8px);display:flex;align-items:center;gap:10px;max-width:calc(100vw - 28px);padding:8px 8px 8px 16px;min-height:44px;border-radius:999px;background:rgba(14,18,36,.80);border:1px solid rgba(242,196,109,.55);font:700 15px/1.2 Manrope,sans-serif;color:var(--ink);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s linear .3s;z-index:13;white-space:nowrap}
+#gomP.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s,transform .3s}
+#gomP b{color:var(--gold2);font-variant-numeric:tabular-nums}
+#gomP button{min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font:700 13px/1 Manrope,sans-serif}
+#gomP.v1 span{color:#bcd6ff}#gomP.v2 span{color:#ffe2a6}#gomP.v3 span{color:#ffb86b}#gomP.v4 span{color:#ff8a6b}
+body.gommer #ihopChip{opacity:0!important;visibility:hidden!important}
+body.gommer #toast{top:calc(var(--st) + 118px)!important}
+body.flyg #gomP{display:none}
+#blund{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:#04060c;color:var(--gold2);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s linear .4s;z-index:27;touch-action:none}
+#blund.on{opacity:1;visibility:visible;transition:opacity .25s}
+#blund h2{margin:0;font:italic 400 min(15vw,68px)/1 "Bodoni Moda",Georgia,serif}
+#blund p{margin:0;font:600 17px/1.35 Manrope,sans-serif;color:var(--ink)}
+#blund b{font:700 min(38vw,190px)/1 "Bodoni Moda",Georgia,serif;font-variant-numeric:tabular-nums}
 #stank{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5;visibility:hidden}
 #stank.on{visibility:visible}
 #stank i{position:absolute;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:radial-gradient(circle at 42% 38%,rgba(255,255,255,.98) 0 34%,rgba(232,240,252,.93) 52%,rgba(210,224,245,.60) 64%,rgba(210,224,245,0) 72%);animation:smalt 3.6s ease-in both}
