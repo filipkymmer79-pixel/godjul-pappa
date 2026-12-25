@@ -105,6 +105,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 #demoBtn{position:fixed;left:12px;top:33%;width:92px;min-height:62px;padding:8px 6px;border-radius:18px;font-size:13px;line-height:1.25;text-align:center;display:none;z-index:11}
 #demoBtn.on{display:inline-flex}
 
+#flygBtn{position:fixed;left:calc(var(--sl) + 12px);bottom:calc(var(--sb) + 322px);transform:translate(0,8px);min-height:50px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,196,120,.75);background:linear-gradient(180deg,#d8402a,#9c1710);color:#fff1d6;font:800 16px/1 Manrope,sans-serif;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 26px rgba(255,130,50,.35);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s linear .3s;z-index:11;touch-action:manipulation}
+#flygBtn.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
+#flygBtn:active{transform:scale(.96)}
+body.gast #flygBtn{bottom:calc(var(--sb) + 390px)}
+body.stall #flygBtn,body.dyk #flygBtn,body.flyg #flygBtn{opacity:0!important;visibility:hidden!important}
+@media (max-height:520px){#flygBtn{bottom:calc(var(--sb) + 96px)}}
 #act{position:fixed;left:50%;bottom:calc(var(--sb) + 34px);transform:translate(-50%,10px);min-height:52px;max-width:calc(100vw - 40px);padding:0 24px;border-radius:999px;border:1px solid rgba(242,196,109,.5);background:rgba(20,13,8,.62);color:#ffe9b8;font:700 16px/1 Manrope,sans-serif;letter-spacing:.01em;white-space:nowrap;box-shadow:0 10px 34px rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .22s,transform .22s,visibility 0s linear .22s;z-index:12;touch-action:manipulation}
 #act.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .22s,transform .22s}
 #act:active{transform:translate(-50%,0) scale(.96)}
@@ -273,6 +279,10 @@ body.film:before,body.film:after{height:9.5vh}
 .hj button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(122,21,21,.35);background:#fffaf0;color:#7a1515;font:700 14px/1 Manrope,sans-serif;transition:background .2s,color .2s}
 .hj button.skickad{background:#2f6b3c;color:#fff;border-color:#2f6b3c}
 .lf8 .btn{width:100%}
+.lg8{padding:12px 16px 0}
+#globBtn{display:flex;align-items:center;min-height:56px;padding:10px 16px;border-radius:14px;background:linear-gradient(180deg,#26407a,#172449);color:#fff4dc;text-decoration:none}
+#globBtn b{display:block;font:800 15px/1.2 Manrope,sans-serif}
+#globBtn small{display:block;margin-top:3px;font:500 13px/1.2 Manrope,sans-serif;color:#cfdcf7}
 /* ---------------------------------------------------------------- settings, the moderator, a knock on the door */
 #instBtn{left:calc(var(--sl) + 156px);bottom:calc(var(--sb) + 246px)}
 #modBtn{left:calc(var(--sl) + 20px);bottom:calc(var(--sb) + 314px);border-color:rgba(242,196,109,.7)}

@@ -120,6 +120,9 @@ ol li{margin-bottom:6px}
 .big.klar{background:radial-gradient(circle at 35% 28%,#e4ffee 0%,#7ee0a6 42%,#2f8a58 100%)}
 .bigwrap .ghost{margin-top:16px}
 .conn{margin-top:22px;text-align:center;font-size:12px;color:var(--mute)}
+.lt9{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--mute)}
+.modg .gl9{min-height:48px;border-radius:13px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700}
+.gl9{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -189,7 +192,14 @@ ol li{margin-bottom:6px}
       <button class="fx" data-c="aurora" type="button"><svg viewBox="0 0 26 26" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M3 18c4-9 8-11 10-6s6 4 10-6" stroke="#3dffb0"/><path d="M3 22c4-6 8-8 10-4s6 2 10-4" stroke="#b06cff"/></svg>Stjärnregn</button>
       <button class="fx" data-c="santa" type="button"><svg viewBox="0 0 26 26" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15C7 7 13 4 20 7c-1 1.5-1 3 0 8" fill="#c8202c" stroke="#c8202c"/><path d="M4.5 17.5h17" stroke="#fff" stroke-width="4"/><circle cx="21" cy="7" r="2.2" fill="#fff"/></svg>Tomten</button>
       <button class="fx" data-c="norr" type="button"><svg viewBox="0 0 26 26" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 6v9M9 4v12M13 6v11M17 4v12M21 6v9" stroke="#46f0a4"/><path d="M4 21h18" stroke="#8f6bff"/></svg>Norrsken</button>
+      <button class="fx" data-c="flyg" type="button"><svg viewBox="0 0 26 26" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17C9 9 13 4 20 3c0 7-4 12-11 14z" fill="#c8202c" stroke="#ffd9a0"/><path d="M8 12l-4 2 3 2M14 18l-2 4-2-3" stroke="#ffd9a0"/><path d="M6 20l-3 3" stroke="#ff9a3c"/></svg>Skicka upp pappa</button>
     </div>
+  </section>
+
+  <section>
+    <h2>Stugan på köksbordet</h2>
+    <p class="lt9">En snöglob med hela stugan som han ställer på sitt riktiga bord genom kameran. Funkar på iPhone.</p>
+    <div class="modg"><a class="gl9" href="bord.html" target="_blank" rel="noopener">Prova själv</a><button type="button" id="globS">Skicka till pappa</button></div>
   </section>
 
   <section>
@@ -430,9 +440,10 @@ ol li{margin-bottom:6px}
     { i: 19, l: [1, 2], x: -2.10, y: -10.05, n: 'Kanonen', w: 'Snöboll i mynningen, sedan fyra av', v: 'En kanon utan laddning är bara oväsen.', s: 'Kasta en snöboll i kanonens mynning och fyra sedan av den.' },
     { i: 4, x: -5.20, y: -36.70, n: 'Utedasset', w: 'Knacka och vänta tills det blir ledigt', v: 'Ibland får man knacka och vänta på sin tur.', s: 'Knacka på utedasset i skogen och vänta tills det är ledigt.' },
     { i: 36, x: 0.40, y: -33.60, n: 'Lägerelden', w: 'Kissa på den tills den slocknar', v: 'Det som brinner kan också slockna.', s: 'Kissa på lägerelden i skogen tills den slocknar.' },
-    { i: 33, x: 7.44, y: -42.80, n: 'Målet', w: 'I nätet, längst in till vänster', v: 'Vissa bollar blir kvar efter slutsignalen.', s: 'Titta längst in i målet på isen.' }
+    { i: 33, x: 7.44, y: -42.80, n: 'Målet', w: 'I nätet, längst in till vänster', v: 'Vissa bollar blir kvar efter slutsignalen.', s: 'Titta längst in i målet på isen.' },
+    { i: 39, l: [0, 1], x: 0.35, y: -16.10, n: 'Raketsparken', w: 'Flyg och släpp paket i alla tio skorstenarna', v: 'Tio skorstenar väntar på den som vågar tända raketerna.', s: 'Tänd raketerna på sparken vid grinden och lämna paket i alla tio skorstenarna.' }
   ];
-  var NIVA = ['Fyra bollar ligger framme och blänker, och nästan allt han gör på sin lista ger en boll.', 'Inget ligger framme. Han måste leta noga eller vara klurig, och saker räknas bara om han gör dem riktigt bra. Fastnar han i fem minuter kommer en liten gåta.', 'Bara det som är riktigt gömt räknas. Inga gåtor och inga genvägar.'], NYV = 30, svN = -1;
+  var NIVA = ['Fyra bollar ligger framme och blänker, och nästan allt han gör på sin lista ger en boll.', 'Inget ligger framme. Han måste leta noga eller vara klurig, och saker räknas bara om han gör dem riktigt bra. Fastnar han i fem minuter kommer en liten gåta.', 'Bara det som är riktigt gömt räknas. Inga gåtor och inga genvägar.'], NYV = 31, svN = -1;
   function sv() { var q = pappa9(); return q && q.sv != null && Date.now() - (sv.at || 0) > 6000 ? q.sv : get(K('svar')) == null ? 1 : Number(get(K('svar'))); }
   var ORT = [[0.15, -0.55, 'vid matbordet', 1.5], [0, 1.55, 'framför brasan', 1.3], [2.9, 1.9, 'vid granen', 1.2], [2.3, 0.9, 'vid kistan', 1.0], [-3.0, -0.4, 'vid sängen', 1.5], [-3.4, 1.6, 'framför tv:n', 1.1], [3.3, 0.1, 'vid köksbänken', 1.2], [3.2, -1.3, 'vid vedspisen', 1.0], [-1.6, -2.6, 'vid skivspelaren', 1.0], [0, -2.7, 'vid dörren', 0.9], [-3.2, 2.5, 'vid skåpet', 1.0], [-2.0, 2.6, 'vid golvklockan', 0.9], [2.4, -2.6, 'vid fönstret', 1.0],
     [0, -3.9, 'på bron', 1.4], [3.35, -8.9, 'vid snögubben', 1.7], [2.12, -7.62, 'vid stora snöbollen', 1.3], [-2.1, -10.05, 'vid kanonen', 1.8], [1.8, -10.35, 'vid snölyktan', 1.2], [0, -14.6, 'vid grinden', 1.6], [-0.4, -6.8, 'på stigen fram till stugan', 2.2],
@@ -441,7 +452,7 @@ ol li{margin-bottom:6px}
   function pappa9() { var b = null, bk = -1; Object.keys(PL9).forEach(function (w) { var q = PL9[w]; if (w === 'f' || Date.now() - q.at > 90000) return; var k = (w === 'a' || w === 'b' ? 3 : w === '' ? 2 : 1) * 1e14 + q.at; if (k > bk) { bk = k; b = q; } }); return b; }
   var NAMN = { a: 'Pappa', b: 'Pappa', m: 'Mamma', h: 'Hundvakten', v: 'Veterinären', '': 'Någon på länken' };
   function vars(o) {
-    var w = o.w || '', q = PL9[w] || (PL9[w] = { w: w, spar: [] }); if (o.brev && q.l && Date.now() - q.at < 9000) { if (o.i) q.i = o.i; return; } q.at = Date.now(); if (o.p) { q.p = o.p; var L = q.spar, e = L[L.length - 1]; if (!e || Math.abs(e[0] - o.p[0]) + Math.abs(e[1] - o.p[1]) > 0.25) { L.push([o.p[0], o.p[1]]); if (L.length > 70) L.shift(); } } if (!o.brev) { q.l = 1; q.a = o.a || ''; q.o = o.o || []; q.h = o.h; q.u = o.u; q.v = o.v; if (o.sv != null) { q.sv = o.sv; if (Date.now() - (sv.at || 0) > 6000) set(K('svar'), String(o.sv)); } } q.s = o.s; if (o.i) q.i = o.i;
+    var w = o.w || '', q = PL9[w] || (PL9[w] = { w: w, spar: [] }); if (o.brev && q.l && Date.now() - q.at < 9000) { if (o.i) q.i = o.i; return; } q.at = Date.now(); if (o.p) { q.p = o.p; var L = q.spar, e = L[L.length - 1]; if (!e || Math.abs(e[0] - o.p[0]) + Math.abs(e[1] - o.p[1]) > 0.25) { L.push([o.p[0], o.p[1]]); if (L.length > 70) L.shift(); } } if (!o.brev) { q.l = 1; q.a = o.a || ''; q.o = o.o || []; q.h = o.h; q.u = o.u; q.v = o.v; q.fl = o.fl || 0; if (o.sv != null) { q.sv = o.sv; if (Date.now() - (sv.at || 0) > 6000) set(K('svar'), String(o.sv)); } } q.s = o.s; if (o.i) q.i = o.i;
     if (q.i && w !== 'f' && q.i > Number(get(K('inne')) || 0) + 60) { set(K('inne'), q.i); hejda((NAMN[w] || 'Någon') + ' är inne i spelet nu!' + (w === '' ? ' Via länken, inte din egen mobil.' : '')); }
     karta();
   }
@@ -472,9 +483,9 @@ ol li{margin-bottom:6px}
     var q = pappa9(), B = $('vart'); if (!q || !q.p || (q.s !== 'ready' && q.s !== 'done' && q.s !== 'show')) { B.hidden = true; return; } B.hidden = false; rita();
     var x = q.p[0], y = q.p[1], a = y > -3.4 ? 'stuga' : y > -15.4 ? 'gard' : 'skog', V = SE[a], S = $('karta'), z = V[2] / 9, sek9 = Math.round((Date.now() - q.at) / 1000), lv = $('vLive'); if (area !== a) { area = a; S.setAttribute('viewBox', V.join(' ')); }
     K9.du.setAttribute('transform', 'translate(' + x + ' ' + -y + ') rotate(' + -q.p[2] + ')'); K9.duK.setAttribute('transform', 'scale(' + Math.min(3, z * 1.0).toFixed(2) + ')'); K9.spar.setAttribute('points', q.spar.map(function (p) { return p[0] + ',' + -p[1]; }).join(' ')); K9.spar.setAttribute('stroke-width', (0.07 * z).toFixed(2));
-    var tagna = q.o || [], nar = null, nd = 1e9, L = sv(), nn = 0; BOLL.forEach(function (b) { var t = tagna.indexOf(b.i) >= 0, k = K9.b[b.i], ute = q.v >= NYV && b.l && b.l.indexOf(L) < 0 && !t || q.v < NYV && b.i > 9; k.g.style.display = b.li.style.display = ute ? 'none' : ''; if (ute) return; nn++; if (k.nr !== nn) { k.nr = nn; k.t.textContent = nn; b.li.querySelector('i').textContent = nn; } k.g.setAttribute('class', 'boll' + (t ? ' tagen' : '')); k.k.setAttribute('transform', 'scale(' + Math.min(3.2, z).toFixed(2) + ')'); b.li.className = t ? 'tagen' : ''; b.li.querySelector('small').textContent = t ? 'Den har han tagit' : b.w; if (!t) { var d = Math.sqrt((b.x - x) * (b.x - x) + (b.y - y) * (b.y - y)); if (d < nd) { nd = d; nar = b; } } });
+    var tagna = q.o || [], nar = null, nd = 1e9, L = sv(), nn = 0; BOLL.forEach(function (b) { var t = tagna.indexOf(b.i) >= 0, k = K9.b[b.i], ute = q.v >= 30 && b.l && b.l.indexOf(L) < 0 && !t || q.v < 30 && b.i > 9 || q.v < 31 && b.i === 39; k.g.style.display = b.li.style.display = ute ? 'none' : ''; if (ute) return; nn++; if (k.nr !== nn) { k.nr = nn; k.t.textContent = nn; b.li.querySelector('i').textContent = nn; } k.g.setAttribute('class', 'boll' + (t ? ' tagen' : '')); k.k.setAttribute('transform', 'scale(' + Math.min(3.2, z).toFixed(2) + ')'); b.li.className = t ? 'tagen' : ''; b.li.querySelector('small').textContent = t ? 'Den har han tagit' : b.w; if (!t) { var d = Math.sqrt((b.x - x) * (b.x - x) + (b.y - y) * (b.y - y)); if (d < nd) { nd = d; nar = b; } } });
     lv.className = q.l && sek9 < 14 && !q.h ? 'live' : ''; lv.textContent = q.h ? 'Lagt undan mobilen' : sek9 < 14 ? 'Live' : 'för ' + sek9 + ' s sedan';
-    var T = $('vText'); T.textContent = ''; var add = function (t, b) { var e = document.createElement(b ? 'b' : 'span'); e.textContent = t; T.appendChild(e); }, vem = NAMN[q.w] || 'Pappa'; add(vem + ' är '); add(ort(x, y), 1); add('.'); if (q.a) { add(' Han tittar på: '); add(q.a, 1); add('.'); }
+    var T = $('vText'); T.textContent = ''; var add = function (t, b) { var e = document.createElement(b ? 'b' : 'span'); e.textContent = t; T.appendChild(e); }, vem = NAMN[q.w] || 'Pappa'; if (q.fl) { add(vem + ' '); add('flyger över fjällen', 1); add(' på raketsparken. ' + q.fl[2] + ' av 10 paket är levererade.'); return; } add(vem + ' är '); add(ort(x, y), 1); add('.'); if (q.a) { add(' Han tittar på: '); add(q.a, 1); add('.'); }
     if (nar && !q.u) { add(' Närmaste guldboll är '); add(nar.n.toLowerCase(), 1); add(', ' + (nd < 10 ? nd.toFixed(1).replace('.', ',') : Math.round(nd)) + ' m bort.' + (nd < 1.3 ? ' Det bränns!' : nd < 2.6 ? ' Varmt!' : '')); } else if (q.u) add(' Kistan är olåst.'); if (q.i) add(' Han gick in ' + kl(q.i) + '.');
   }
   function svrit() { var n = sv(); if (n === svN) return; svN = n; [].forEach.call(document.querySelectorAll('#svar button'), function (b) { var on = Number(b.getAttribute('data-s')) === n; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); $('svarT').textContent = NIVA[n]; }
@@ -531,6 +542,7 @@ ol li{margin-bottom:6px}
   $('big').addEventListener('click', function () { if (mem('olast')) { om('unlock', mem('olast')); feedback('Kistan är redan olåst. Han måste gå dit och öppna den själv.', true); return; } tryck('unlock', 'olast', 'Olåst! Inget händer av sig själv. Han går till kistan vid granen och öppnar den.').then(function () { if (!mem('vaken')) mem('vaken', mem('olast')); render(); }); });
   $('lockB').addEventListener('click', function () { tvaGanger($('lockB'), 'Tryck igen för att låsa', 'Lås kistan igen', function () { tryck('lock', 'olast', 'Kistan är låst igen.'); }); });
   var arm = {}; function tvaGanger(b, fraga, namn, fn) { if (Date.now() - (arm[b.id] || 0) > 4000) { arm[b.id] = Date.now(); b.textContent = fraga; setTimeout(function () { b.textContent = namn; }, 4000); return; } arm[b.id] = 0; b.textContent = namn; fn(); }
+  if ($('globS')) $('globS').addEventListener('click', function () { var u = new URL('bord.html', location.href).href.split('?')[0], t = 'Pappa! Tryck här så står stugan på ditt köksbord:'; if (navigator.share) navigator.share({ text: t, url: u }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(t + ' ' + u).then(function () { feedback('Länken är kopierad. Klistra in den i ett sms till pappa.', false); }); else window.prompt('Kopiera länken', u); });
   Array.prototype.forEach.call(document.querySelectorAll('.fx'), function (b) { b.addEventListener('click', function () { send(b.getAttribute('data-c')).then(function () { b.classList.add('sent'); setTimeout(function () { b.classList.remove('sent'); }, 900); }).catch(function () { feedback('Kunde inte skicka. Kolla nätet.', true); }); }); });
   function sendTxt(v) { v = String(v || '').trim(); if (!v) return; send('txt:' + v).then(function () { feedback('Skickat till hans skärm: "' + v + '"', false); }).catch(function () { feedback('Kunde inte skicka. Kolla nätet.', true); }); }
   $('form').addEventListener('submit', function (e) { e.preventDefault(); sendTxt($('txt').value); $('txt').value = ''; $('txt').blur(); });
